@@ -102,7 +102,6 @@
                         <a href="${pageContext.request.contextPath}/UserRegister.jsp"
                            class="text-dark-50">Sign up
                         </a>
-
                     </form>
                 </div>
             </div>
