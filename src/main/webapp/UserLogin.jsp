@@ -55,6 +55,19 @@
             transform: translateY(-2px);
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
+        .alert-shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        .alert-custom {
+            border-left: 4px solid #dc3545;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body class="gradient-custom vh-100">
@@ -70,7 +83,11 @@
 
                     <form action="${pageContext.request.contextPath}/user-login" method="post">
                         <c:if test="${not empty error}">
-                            <div class="alert alert-danger mb-3">${error}</div>
+                            <div class="alert alert-danger mb-3 alert-custom alert-dismissible fade show alert-shake " role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                    ${error}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
                         </c:if>
 
                         <div class="form-floating mb-3 icon-group">
@@ -100,7 +117,7 @@
                             <p class="text-dark-50 mb-1">Don't have an account?</p>
                         </div>
                         <a href="${pageContext.request.contextPath}/UserRegister.jsp"
-                           class="text-dark-50">Sign up
+                           class="text-white-50">Sign up
                         </a>
                     </form>
                 </div>
