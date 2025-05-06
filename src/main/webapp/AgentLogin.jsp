@@ -77,6 +77,15 @@
       <div class="card bg-white text-dark">
         <div class="card-body p-5 text-center">
           <div class="mb-4">
+            <% String success = (String) request.getAttribute("success"); %>
+            <% if (success != null) { %>
+            <div class="alert alert-success mb-3 alert-dismissible fade show" role="alert">
+              <i class="bi bi-check-circle-fill me-2"></i>
+              <%= success %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <% } %>
+            <i class="bi bi-briefcase" style="font-size: 4.5rem; color: #2575fc"></i>
             <h2 class="fw-bold mb-4 text-uppercase text-gradient">Agent Login</h2>
             <p class="text-dark-50 mb-4">Please enter your login credentials</p>
           </div>
@@ -114,11 +123,8 @@
             </button>
 
             <div class="mt-4 text-center">
-              <p class="text-dark-50 mb-1">Don't have an account?</p>
+              <p class="text-dark-50 mb-1">Don't have an account? <a href="${pageContext.request.contextPath}/AgentSignup.jsp" class="text-gradient-50">Sign up</a></p>
             </div>
-            <a href="${pageContext.request.contextPath}/AgentRegister.jsp"
-               class="text-dark-50">Sign up
-            </a>
 
           </form>
         </div>

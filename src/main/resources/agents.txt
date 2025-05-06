@@ -1,2 +1,0 @@
-email@gmail.com|password|FirstName|LastName|NIC|Date|Online
-email@gmail.com|password|FirstName|LastName|NIC|Date|Offline

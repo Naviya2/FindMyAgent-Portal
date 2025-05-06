@@ -1,10 +1,10 @@
-package org.example.realstateagentfindersystem.Servlets;
+package org.example.realstateagentfindersystem.servlets;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import org.example.realstateagentfindersystem.FileHandlers.LoginHandler;
+import org.example.realstateagentfindersystem.fileHandlers.LoginHandler;
 
 import java.io.*;
 
@@ -12,12 +12,12 @@ import java.io.*;
 public class UserLoginServlet extends HttpServlet {
 
     @Override
-    public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
 
         LoginHandler login = new LoginHandler();
-        boolean isLoginSuccessfull = login.isLoginSuccesfull(email, password);
+        boolean isLoginSuccessfull = login.isLoginSuccesfull(email, password, "user");
 
         if (isLoginSuccessfull) {
             getServletContext().getRequestDispatcher("/UserDashboard.jsp").forward(request, response);
@@ -29,7 +29,7 @@ public class UserLoginServlet extends HttpServlet {
     }
 
     @Override
-    public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         getServletContext().getRequestDispatcher("/UserLogin.jsp").forward(request, response);
     }
 

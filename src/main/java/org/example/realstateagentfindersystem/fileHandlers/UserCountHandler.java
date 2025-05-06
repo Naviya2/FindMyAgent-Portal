@@ -1,4 +1,4 @@
-package org.example.realstateagentfindersystem.FileHandlers;
+package org.example.realstateagentfindersystem.fileHandlers;
 
 import java.io.*;
 
@@ -12,12 +12,8 @@ public class UserCountHandler {
     }
 
     public int LinesCount(String filename) throws IOException{
-        InputStream is = getClass().getClassLoader().getResourceAsStream(filename);
-        if (is == null) {
-            throw new FileNotFoundException("File not found: " + filename);
-        }
-
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
+        File file = new File(filename);
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             int linesCount = 0;
             while ((br.readLine()) != null) {
                 linesCount++;
@@ -27,21 +23,16 @@ public class UserCountHandler {
     }
 
     public int activeAgents() throws IOException{
-        InputStream is = getClass().getClassLoader().getResourceAsStream("agents.txt");
-        if (is == null) {
-            throw new FileNotFoundException("File not found: " + "agents.txt");
-        }
-
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt"))) {
             int activeCount = 0;
             String line;
             while ((line = br.readLine()) != null) {
                 String[] parts =  line.split("\\|");
-                if (parts[6].equals("Online")){
+                if (parts[9].equals("Online")){
                     activeCount++;
                 }
             }
-            return  activeCount;
+            return activeCount;
         }
     }
 }

@@ -1,0 +1,66 @@
+package org.example.realstateagentfindersystem.fileHandlers;
+
+import org.example.realstateagentfindersystem.models.Agent;
+import org.example.realstateagentfindersystem.models.User;
+
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDate;
+
+public class RegistrationHandler {
+    public boolean userRegistrationFileHandler(User user) {
+
+        String userId = user.getUserId();
+        String name = user.getName();
+        String contactNumber = user.getContactNumber();
+        String email = user.getEmail();
+        String password = user.getPassword();
+        LocalDate date = user.getDate();
+
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\users.txt");
+
+        boolean isAccountCreated = false;
+
+        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, true))){
+            String details = String.join("|", userId, name, email, password, contactNumber, date.toString());
+            bufferedWriter.write(details+"\n");
+            isAccountCreated = true;
+
+        } catch (IOException e) {
+            System.out.println("Error : "+e);
+        }
+        return isAccountCreated;
+    }
+
+    public boolean agentRegistrationFileHandler(Agent agent) {
+
+        String agentId = agent.getUserId();
+        String name = agent.getName();
+        String email = agent.getEmail();
+        String contactNumber = agent.getContactNumber();
+        String licenseNumber = agent.getLicenseNumber();
+        String agency = agent.getAgency();
+        String[] specialties = agent.getSpecialization();
+        String password = agent.getPassword();
+        LocalDate date = agent.getDate();
+
+        String specializations = String.join(",", specialties);
+
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt");
+
+        boolean isAccountCreated = false;
+
+        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, true))){
+            String details = String.join("|", agentId, name, email, password, licenseNumber, agency, contactNumber, specializations, date.toString(), "Offline");
+            bufferedWriter.write(details+"\n");
+            isAccountCreated = true;
+
+        } catch (IOException e) {
+            System.out.println("Error : "+e);
+        }
+        return isAccountCreated;
+    }
+
+}
