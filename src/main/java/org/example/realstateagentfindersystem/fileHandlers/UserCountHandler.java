@@ -28,7 +28,7 @@ public class UserCountHandler {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] parts =  line.split("\\|");
-                if (parts[9].equals("Online")){
+                if (parts[16].equals("Online")){
                     activeCount++;
                 }
             }

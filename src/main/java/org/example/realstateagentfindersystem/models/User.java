@@ -75,6 +75,6 @@ public class User {
     }
 
     public String generateUserId() {
-        return "USR-"+ UUID.randomUUID().toString().substring(0, 8);
+        return "USR-"+ UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
 }

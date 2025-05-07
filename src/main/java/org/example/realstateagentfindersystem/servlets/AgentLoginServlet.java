@@ -19,7 +19,7 @@ public class AgentLoginServlet extends HttpServlet {
         boolean isLoginSuccessfull = login.isLoginSuccesfull(email, password, "agent");
 
         if (isLoginSuccessfull) {
-            getServletContext().getRequestDispatcher("/AgentDashboard.jsp").forward(request, response);
+            getServletContext().getRequestDispatcher("/AdminDashboard.jsp").forward(request, response);
             LoginHandler.agentStatusUpdater(email, password);
         } else {
             request.setAttribute("error", "Email or Password is Incorrect !");

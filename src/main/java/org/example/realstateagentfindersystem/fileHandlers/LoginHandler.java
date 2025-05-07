@@ -1,6 +1,7 @@
 package org.example.realstateagentfindersystem.fileHandlers;
 
 import java.io.*;
+import java.util.ArrayList;
 
 public class LoginHandler {
     public  boolean isLoginSuccesfull(String email, String password, String role) throws IOException {
@@ -29,24 +30,32 @@ public class LoginHandler {
     }
 
     public static void agentStatusUpdater(String email, String password) {
-        try (BufferedReader bfw = new BufferedReader(new FileReader("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt"))) {
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt");
+        ArrayList<String> updatedLines = new ArrayList<>();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
-            while ((line = bfw.readLine()) != null) {
+            while ((line = reader.readLine()) != null) {
                 String[] parts = line.split("\\|");
 
                 if (parts[2].equals(email) && parts[3].equals(password)) {
-                    parts[8] = "Online";
-                    File newfile = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt");
-                    try (BufferedWriter writer = new BufferedWriter(new FileWriter(newfile))) {
-                        String updatedLine = String.join("|", parts);
-                            writer.write(updatedLine);
-                    } catch (IOException e) {
-                        System.out.println("Error : "+e);
-                    }
+                    parts[16] = "Online";
+                    line = String.join("|", parts);
                 }
+                updatedLines.add(line);
             }
         } catch (IOException e) {
-            System.out.println("Error : "+e);
+            System.out.println("Error : " + e);
+            return;
+        }
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
+            for (String updatedLine : updatedLines) {
+                writer.write(updatedLine);
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            System.out.println("Error : " + e);
         }
     }
 }

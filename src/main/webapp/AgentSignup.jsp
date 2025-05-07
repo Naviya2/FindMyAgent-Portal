@@ -102,6 +102,17 @@
                         </div>
 
                         <div class="mb-3">
+                            <label for="bio" class="form-label">Bio</label>
+                            <textarea
+                                    class="form-control"
+                                    id="bio"
+                                    name="bio"
+                                    rows="4"
+                                    placeholder="Tell us about yourself..."
+                            ></textarea>
+                        </div>
+
+                        <div class="mb-3">
                             <label for="contact" class="form-label">Contact Number</label>
                             <input type="tel" class="form-control" id="contact" name="contact" value="${param.contact}" required>
                         </div>
@@ -113,7 +124,72 @@
 
                         <div class="mb-3">
                             <label for="agency" class="form-label">Agency</label>
-                            <input type="text" class="form-control" id="agency" name="agency" value="${param.agency}"">
+                            <input type="text" class="form-control" id="agency" name="agency" value="${param.agency}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="location" class="form-label">Location</label>
+                            <select class="form-select" aria-label="Default select example" name="location" id="location">
+                                <option selected>Open this select menu</option>
+                                <option value="Colombo">Colombo</option>
+                                <option value="Kandy">Kandy</option>
+                                <option value="Galle">Galle</option>
+                                <option value="Jaffna">Jaffna</option>
+                                <option value="Negombo">Negombo</option>
+                                <option value="Trincomalee">Trincomalee</option>
+                                <option value="Batticaloa">Batticaloa</option>
+                                <option value="Anuradhapura">Anuradhapura</option>
+                                <option value="Polonnaruwa">Polonnaruwa</option>
+                                <option value="Matara">Matara</option>
+                                <option value="Ratnapura">Ratnapura</option>
+                                <option value="Kurunegala">Kurunegala</option>
+                                <option value="Badulla">Badulla</option>
+                                <option value="Nuwara Eliya">Nuwara Eliya</option>
+                                <option value="Mannar">Mannar</option>
+                                <option value="Hambantota">Hambantota</option>
+                                <option value="Kalutara">Kalutara</option>
+                                <option value="Ampara">Ampara</option>
+                                <option value="Vavuniya">Vavuniya</option>
+                                <option value="Dambulla">Dambulla</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="properties" class="form-label">Properties Sold</label>
+                            <select class="form-select" aria-label="Default select example" name="properties" id="properties">
+                                <option selected>Open this select menu</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5+">5+</option>
+                                <option value="10+">10+</option>
+                                <option value="20+">20+</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="experience" class="form-label">Experience</label>
+                            <select class="form-select" aria-label="Default select example" name="experience" id="experience">
+                                <option selected>Open this select menu</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5+">5+</option>
+                                <option value="10+">10+</option>
+                                <option value="20+">20+</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="languages" class="form-label">Languages You Can Speak</label>
+                            <select class="form-select" multiple aria-label="multiple select example" name="languages" id="languages">
+                                <option value="Sinhala">Sinhala</option>
+                                <option value="English">English</option>
+                                <option value="Tamil">Tamil</option>
+                            </select>
+                            <div class="form-text">Hold Ctrl/Cmd to select multiple</div>
                         </div>
 
                         <div class="mb-3">

@@ -6,11 +6,14 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Part;
 import org.example.realstateagentfindersystem.fileHandlers.RegistrationHandler;
 import org.example.realstateagentfindersystem.models.Agent;
 import org.example.realstateagentfindersystem.models.User;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 
 @WebServlet(name = "AgentSignup", urlPatterns = "/agent-signup")
@@ -22,10 +25,15 @@ public class AgentSignupServlet extends HttpServlet {
         String email = request.getParameter("email");
         String contact = request.getParameter("contact");
         String password = request.getParameter("password");
+        String confirmPassword = request.getParameter("confirmPassword");
         String licenseNumber = request.getParameter("licenseNumber");
         String agency = request.getParameter("agency");
+        String location = request.getParameter("location");
+        String propertiesSold = request.getParameter("properties");
+        String experience = request.getParameter("experience");
+        String bio = request.getParameter("bio");
+        String[] languages = request.getParameterValues("languages");
         String[] specialties = request.getParameterValues("specialties");
-        String confirmPassword = request.getParameter("confirmPassword");
         LocalDate date = LocalDate.now();
 
         if (!password.equals(confirmPassword)) {
@@ -40,16 +48,20 @@ public class AgentSignupServlet extends HttpServlet {
             request.getRequestDispatcher("/AgentSignup.jsp").forward(request, response);
         }
 
-        Agent agent = new Agent();
-        agent.setUserId();
-        agent.setName(name);
-        agent.setContactNumber(contact);
-        agent.setEmail(email);
-        agent.setPassword(password);
-        agent.setLicenseNumber(licenseNumber);
-        agent.setAgency(agency);
-        agent.setSpecialization(specialties);
-        agent.setDate(date);
+        Agent agent = new Agent(name, contact, email, password, date, licenseNumber, agency, location, propertiesSold, experience, bio, 0, languages, specialties);
+
+        //Saving the image in the src/image/agents directory
+        Part file = request.getPart("profileImage");
+        String fileExtension = "";
+        if ("image/png".equals(file.getContentType())) {
+            fileExtension = ".png";
+        } else if ("image/jpeg".equals(file.getContentType())) {
+            fileExtension =".jpg";
+        }
+        String filename = agent.getUserId()+fileExtension;
+        String uploadPath = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\main\\webapp\\images\\agents";
+        file.write(uploadPath+File.separator+filename);
+        agent.setAgentImage(filename);
 
         RegistrationHandler reg = new RegistrationHandler();
         boolean isAccCreated = reg.agentRegistrationFileHandler(agent);

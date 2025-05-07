@@ -1,17 +1,2 @@
-UserId|FullName|email@gmail.com|password|ContactNumber|Date
-UserId|FullName|email@gmail.com|password|ContactNumber|Date
-UserId|FullName|email@gmail.com|password|ContactNumber|Date
-USR-ea1defa3|Navindu Dilmin|414|email@gmail.com|12345678|2025-05-06
-USR-e9cbb15d|Navindu Dilmin|414|email@gmail.com|12345678|2025-05-06
-USR-f697074b|Navindu Dilmin|16531|email@gmail.com|12345678|2025-05-06
-USR-22257881|Navindu Dilmin|16531|email@gmail.com|12345678|2025-05-06
-USR-3031115c|Navindu Dilmin|265|email@gmail.com|12345678|2025-05-06
-USR-d73c6700|Navindu Dilmin|51532|email@gmail.com|12345678|2025-05-06
-USR-238bda10|Navindu Dilmin|5245|email@gmail.com|12345678|2025-05-06
-USR-16929f8b|Navindu Dilmin|5245|email@gmail.com|12345678|2025-05-06
-USR-82772d4c|Navindu Dilmin|5245|email@gmail.com|12345678|2025-05-06
-USR-efc25f50|Navindu Dilmin|5245|email@gmail.com|12345678|2025-05-06
-USR-44b533d8|Navindu Dilmin|5245|email@gmail.com|12345678|2025-05-06
-USR-a93e2a13|wfe|6351|email@gmail.com|12345678|2025-05-06
-USR-f0bf7341|gew|123455|email@gmail.com|12345678|2025-05-06
-USR-c0928ff8|wedfc|21|asas@gmail.com|12345678|2025-05-06
+USR-5c2ad6fa|Navindu Dilmin|email@gmail.com|12345678|555555|2025-05-07
+

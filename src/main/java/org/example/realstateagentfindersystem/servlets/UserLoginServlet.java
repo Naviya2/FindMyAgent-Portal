@@ -20,7 +20,10 @@ public class UserLoginServlet extends HttpServlet {
         boolean isLoginSuccessfull = login.isLoginSuccesfull(email, password, "user");
 
         if (isLoginSuccessfull) {
-            getServletContext().getRequestDispatcher("/UserDashboard.jsp").forward(request, response);
+            HttpSession session = request.getSession();
+            session.setAttribute("email", email);
+            session.setAttribute("password", password);
+            response.sendRedirect("user-dashboard");
         } else {
             request.setAttribute("error", "Email or Password is Incorrect !");
             request.getRequestDispatcher("UserLogin.jsp").forward(request, response);
