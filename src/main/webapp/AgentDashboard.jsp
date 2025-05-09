@@ -261,6 +261,12 @@
         </a>
       </li>
       <li class="nav-item">
+        <a class="nav-link" href="${pageContext.request.contextPath}/AgentProperties.jsp">
+          <i class="bi bi-house me-2"></i>Properties
+          <span class="badge bg-success ms-2">${agentProperties.size()}</span>
+        </a>
+      </li>
+      <li class="nav-item">
         <a class="nav-link" href="${pageContext.request.contextPath}/AgentSettings.jsp">
           <i class="bi bi-gear"></i>Settings
         </a>
@@ -287,7 +293,7 @@
         <div class="d-flex justify-content-between align-items-center">
           <div>
             <h6 class="text-muted mb-2">Total Appointments</h6>
-            <h3 class="mb-0">${totalAppointments}</h3>
+            <h3 class="mb-0">0</h3>
           </div>
           <div class="stat-icon">
             <i class="bi bi-calendar-check"></i>
@@ -301,10 +307,23 @@
         <div class="d-flex justify-content-between align-items-center">
           <div>
             <h6 class="text-muted mb-2">Client Reviews</h6>
-            <h3 class="mb-0">${reviews.size}</h3>
+            <h3 class="mb-0">0</h3>
           </div>
           <div class="stat-icon">
             <i class="bi bi-star"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="dashboard-card stat-card p-3 h-100">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-muted mb-2">Properties Listed</h6>
+            <h3 class="mb-0">0</h3>
+          </div>
+          <div class="stat-icon">
+            <i class="bi bi-house"></i>
           </div>
         </div>
       </div>
@@ -366,7 +385,6 @@
     </div>
   </div>
 
-  <!-- Recent Reviews -->
   <div class="dashboard-card p-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h4 class="mb-0">

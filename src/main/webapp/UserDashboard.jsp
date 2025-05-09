@@ -120,7 +120,29 @@
     }
 
     .star-rating {
-      color: #ffc107;
+        display: inline-block;
+        font-size: 0;
+    }
+
+    .star-rating input[type="radio"] {
+        display: none;
+    }
+
+    .star-rating label {
+        font-size: 2rem;
+        padding: 0 3px;
+        cursor: pointer;
+        color: #ddd;
+    }
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input[type="radio"]:checked ~ label {
+        color: #ffc107;
+    }
+
+    .star-rating {
+        direction: rtl;
+        unicode-bidi: bidi-override;
     }
 
     .search-container {
@@ -363,40 +385,78 @@
             </div>
 
             <!-- Review Modal -->
-            <div class="modal fade" id="reviewModal${loop.index}" tabindex="-1" aria-labelledby="reviewModalLabel${loop.index}" aria-hidden="true">
-              <div class="modal-dialog">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <h5 class="modal-title" id="reviewModalLabel${loop.index}">Add Review for ${agent.name}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                  </div>
-                  <div class="modal-body">
-                    <form id="reviewForm${loop.index}">
-                      <input type="hidden" name="agentId" value="${agent.id}">
-                      <div class="mb-3">
-                        <label class="form-label">Rating</label>
-                        <div class="star-rating">
-                          <i class="bi bi-star-fill fs-3" data-rating="1"></i>
-                          <i class="bi bi-star-fill fs-3" data-rating="2"></i>
-                          <i class="bi bi-star-fill fs-3" data-rating="3"></i>
-                          <i class="bi bi-star-fill fs-3" data-rating="4"></i>
-                          <i class="bi bi-star-fill fs-3" data-rating="5"></i>
-                          <input type="hidden" name="rating" id="ratingValue${loop.index}" required>
-                        </div>
+              <div class="modal fade" id="reviewModal${loop.index}" tabindex="-1" aria-labelledby="reviewModalLabel${loop.index}" aria-hidden="true">
+                  <div class="modal-dialog">
+                      <div class="modal-content">
+                          <div class="modal-header">
+                              <h5 class="modal-title" id="reviewModalLabel">Write a Review for ${agent.name}</h5>
+                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                          </div>
+                          <div class="modal-body">
+                              <form id="newReviewForm" action="${pageContext.request.contextPath}/reviews" method="POST">
+                                  <input type="hidden" name="agentId" value="${agent.id}">
+
+                                  <div class="mb-4 text-center">
+                                      <h5>How would you rate your experience?</h5>
+                                      <div class="star-rating">
+                                          <!-- Note the reversed order of stars for CSS sibling selector to work -->
+                                          <input type="radio" id="star5-${loop.index}" name="rating" value="5" required>
+                                          <label for="star5-${loop.index}" title="5 stars"><i class="bi bi-star-fill"></i></label>
+
+                                          <input type="radio" id="star4-${loop.index}" name="rating" value="4">
+                                          <label for="star4-${loop.index}" title="4 stars"><i class="bi bi-star-fill"></i></label>
+
+                                          <input type="radio" id="star3-${loop.index}" name="rating" value="3">
+                                          <label for="star3-${loop.index}" title="3 stars"><i class="bi bi-star-fill"></i></label>
+
+                                          <input type="radio" id="star2-${loop.index}" name="rating" value="2">
+                                          <label for="star2-${loop.index}" title="2 stars"><i class="bi bi-star-fill"></i></label>
+
+                                          <input type="radio" id="star1-${loop.index}" name="rating" value="1">
+                                          <label for="star1-${loop.index}" title="1 star"><i class="bi bi-star-fill"></i></label>
+                                      </div>
+                                  </div>
+
+                                  <div class="mb-3">
+                                      <label class="form-label">Review Title</label>
+                                      <input type="text" class="form-control" name="title" placeholder="Summarize your experience" required>
+                                  </div>
+
+                                  <div class="mb-3">
+                                      <label class="form-label">Your Review*</label>
+                                      <textarea class="form-control" name="review" rows="5" placeholder="Share details of your experience with this agent" required></textarea>
+                                  </div>
+
+                                  <div class="mb-3">
+                                      <label class="form-label">Transaction Type</label>
+                                      <select class="form-select" name="transactionType" required>
+                                          <option value="">Select transaction type</option>
+                                          <option value="Purchase">Purchase</option>
+                                          <option value="Sale">Sale</option>
+                                          <option value="Rental">Rental</option>
+                                      </select>
+                                  </div>
+
+                                  <div class="mb-3">
+                                      <input type="hidden" class="form-control" name="reviewerName" value="${user.name}" required>
+                                  </div>
+
+                                  <div class="form-check mb-3">
+                                      <input class="form-check-input" type="checkbox" id="recommend" name="wouldRecommend" checked>
+                                      <label class="form-check-label" for="recommend">
+                                          I would recommend this agent to others
+                                      </label>
+                                  </div>
+                              </form>
+                          </div>
+                          <div class="modal-footer">
+                              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                              <button type="submit" form="newReviewForm" class="btn btn-primary">Submit Review</button>
+                          </div>
                       </div>
-                      <div class="mb-3">
-                        <label class="form-label">Review</label>
-                        <textarea class="form-control" name="review" rows="5" required></textarea>
-                      </div>
-                    </form>
                   </div>
-                  <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary" onclick="submitReview(${loop.index})">Submit Review</button>
-                  </div>
-                </div>
               </div>
-            </div>
+
             <!-- Appointment Modal -->
             <div class="modal fade" id="appointmentModal${loop.index}" tabindex="-1" aria-labelledby="appointmentModalLabel${loop.index}" aria-hidden="true">
               <div class="modal-dialog">
@@ -570,8 +630,18 @@
         card.style.display = matchesSearch ? 'block' : 'none';
       });
 
-      // Sorting would be implemented similarly
     }
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+      const stars = document.querySelectorAll('.star-rating label');
+      stars.forEach(star => {
+          star.addEventListener('click', function() {
+              const ratingInput = this.previousElementSibling;
+              ratingInput.checked = true;
+          });
+      });
+
   });
 </script>
 </body>
