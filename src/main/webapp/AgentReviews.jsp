@@ -203,7 +203,6 @@
                                 </div>
                             </div>
 
-                            <!-- Example Review 3 -->
                             <div class="card review-card mb-3">
                                 <div class="card-body">
                                     <div class="d-flex justify-content-between mb-2">
@@ -235,19 +234,5 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // Initialize star rating functionality
-    document.addEventListener('DOMContentLoaded', function() {
-        const stars = document.querySelectorAll('.star-rating label');
-        stars.forEach(star => {
-            star.addEventListener('click', function() {
-                const ratingInput = this.previousElementSibling;
-                ratingInput.checked = true;
-            });
-        });
-
-        // Search/filter functionality can be added here if needed
-    });
-</script>
 </body>
 </html>

@@ -214,15 +214,22 @@
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link ${pageContext.request.requestURI.endsWith('/Appoinments.jsp') ? 'btn-primary active' : 'btn-outline-primary'}"
-                 href="${pageContext.request.contextPath}/Appoinments.jsp">
+              <a class="nav-link ${pageContext.request.requestURI.endsWith('/UserAppointments.jsp') ? 'btn-primary active' : 'btn-outline-primary'}"
+                 href="${pageContext.request.contextPath}/UserAppointments.jsp">
                 <i class="bi bi-calendar me-2"></i>Appointments
                 <span class="badge bg-danger ms-2">${appointments.size()}</span>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link ${pageContext.request.requestURI.endsWith('/Settings.jsp') ? 'active' : ''}"
-                 href="${pageContext.request.contextPath}/Settings.jsp">
+              <a class="nav-link ${pageContext.request.requestURI.endsWith('/UserProperties.jsp') ? 'btn-primary active' : 'btn-outline-primary'}"
+                 href="${pageContext.request.contextPath}/UserProperties.jsp">
+                <i class="bi bi-house-heart me-2"></i>Properties
+                <span class="badge bg-danger ms-2">${appointments.size()}</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link ${pageContext.request.requestURI.endsWith('/UserSettings.jsp') ? 'active' : ''}"
+                 href="${pageContext.request.contextPath}/UserSettings.jsp">
                 <i class="bi bi-gear me-2"></i>Settings
               </a>
             </li>
@@ -257,6 +264,7 @@
           </div>
         </div>
       </div>
+
 
       <!-- Agents Section -->
       <div class="dashboard-card p-4 mb-4">
@@ -383,6 +391,7 @@
                 </div>
               </div>
             </div>
+
 
             <!-- Review Modal -->
               <div class="modal fade" id="reviewModal${loop.index}" tabindex="-1" aria-labelledby="reviewModalLabel${loop.index}" aria-hidden="true">
@@ -513,6 +522,26 @@
               </div>
             </div>
           </c:forEach>
+        </div>
+      </div>
+
+      <div class="col-md-9">
+        <div class="dashboard-card p-4 mb-4">
+          <h4><i class="bi bi-house-heart text-primary me-2"></i> Recommended Properties</h4>
+          <div class="row mt-3">
+            <c:forEach items="${properties}" var="property">
+              <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                  <img src="${property.imageUrl}" class="card-img-top" alt="Property">
+                  <div class="card-body">
+                    <h5 class="card-title">${property.price}</h5>
+                    <p class="card-text">${property.address}</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">View Details</a>
+                  </div>
+                </div>
+              </div>
+            </c:forEach>
+          </div>
         </div>
       </div>
 

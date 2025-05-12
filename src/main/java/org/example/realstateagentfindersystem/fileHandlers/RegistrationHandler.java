@@ -1,5 +1,6 @@
 package org.example.realstateagentfindersystem.fileHandlers;
 
+import org.example.realstateagentfindersystem.models.Admin;
 import org.example.realstateagentfindersystem.models.Agent;
 import org.example.realstateagentfindersystem.models.User;
 
@@ -35,7 +36,6 @@ public class RegistrationHandler {
     }
 
     public boolean agentRegistrationFileHandler(Agent agent) {
-
         String agentId = agent.getUserId();
         String name = agent.getName();
         String email = agent.getEmail();
@@ -66,7 +66,31 @@ public class RegistrationHandler {
             isAccountCreated = true;
 
         } catch (IOException e) {
-            System.out.println("Error : "+e);
+            System.out.println("Error : "+e.getMessage());
+        }
+        return isAccountCreated;
+    }
+
+    public static boolean adminRegistrationFileHandler(Admin admin) {
+        String adminId = admin.generateUserId();
+        String adminName = admin.getName();
+        String contactNumber = admin.getContactNumber();
+        String email = admin.getEmail();
+        String password = admin.getPassword();
+        LocalDate date = admin.getDate();
+        String role = admin.getRole();
+
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\admins.txt");
+
+        boolean isAccountCreated = false;
+
+        try(BufferedWriter writer = new BufferedWriter(new FileWriter(file, true))) {
+            String details = String.join("|", adminId, adminName, email, password, contactNumber, role, date.toString());
+            writer.write(details+"\n");
+            isAccountCreated = true;
+
+        } catch (IOException e) {
+            System.out.println("Error : "+e.getMessage());
         }
         return isAccountCreated;
     }

@@ -249,7 +249,7 @@
         </a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="${pageContext.request.contextPath}/AgentAppointments.jsp">
+        <a class="nav-link" href="${pageContext.request.contextPath}/Appointments.jsp">
           <i class="bi bi-calendar"></i>Appointments
           <span class="badge bg-danger ms-auto">${upcomingAppointments.size()}</span>
         </a>
@@ -336,7 +336,7 @@
       <h4 class="mb-0">
         <i class="bi bi-calendar-check text-primary me-2"></i>Upcoming Appointments
       </h4>
-      <a href="${pageContext.request.contextPath}/AgentAppointments.jsp" class="btn btn-sm btn-outline-primary">View All</a>
+      <a href="${pageContext.request.contextPath}/Appointments.jsp" class="btn btn-sm btn-outline-primary">View All</a>
     </div>
 
     <div class="table-responsive">

@@ -123,7 +123,7 @@
                         </button>
 
                         <div class="mt-4 text-center">
-                            <p class="text-dark-50 mb-1">Don't have an account? <a href="${pageContext.request.contextPath}/UserSignup.jsp" class="text-gradient-50">Sign up</a></p>
+                            <p class="text-dark-50 mb-1">Don't have an account? <a href="${pageContext.request.contextPath}/user-signup" class="text-gradient-50">Sign up</a></p>
                         </div>
                     </form>
                 </div>

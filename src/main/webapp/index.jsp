@@ -282,10 +282,10 @@
       <div class="col-md-4">
         <div class="stat-item">
           <div class="stat-number">
-            <fmt:formatNumber value="${not empty stats ? stats.totalUsers : 0}" type="number"/>
+            <fmt:formatNumber value="${not empty stats ? stats.usersCount : 0}" type="number"/>
           </div>
           <div class="stat-change">
-            • <fmt:formatNumber value="${not empty stats ? stats.totalUsers : 0}" type="number"/> last month
+            • <fmt:formatNumber value="${not empty stats ? stats.usersCount : 0}" type="number"/> last month
           </div>
           <div class="stat-label">new users on the platform</div>
         </div>
@@ -293,10 +293,10 @@
       <div class="col-md-4">
         <div class="stat-item">
           <div class="stat-number">
-            <fmt:formatNumber value="${not empty stats ? stats.totalAgents : 0}" type="number"/>
+            <fmt:formatNumber value="${not empty stats ? stats.agentsCount : 0}" type="number"/>
           </div>
           <div class="stat-change">
-            • <fmt:formatNumber value="${not empty stats ? stats.totalAgents : 0}" type="number"/> last month
+            • <fmt:formatNumber value="${not empty stats ? stats.agentsCount : 0}" type="number"/> last month
           </div>
           <div class="stat-label">manually verified agents</div>
         </div>
@@ -304,7 +304,7 @@
       <div class="col-md-4">
         <div class="stat-item">
           <div class="stat-number">
-            <fmt:formatNumber value="${not empty stats ? stats.activeAgents : 0}" type="number"/>
+            <fmt:formatNumber value="${not empty stats ? stats.activeAgentsCount : 0}" type="number"/>
           </div>
           <div class="online-badge">online now</div>
           <div class="stat-label">active agents</div>

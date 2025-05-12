@@ -191,12 +191,6 @@
             padding: 0.35em 0.65em;
         }
 
-        /* Progress bars */
-        .progress {
-            height: 8px;
-            border-radius: 4px;
-        }
-
         /* Modal styling */
         .modal-header {
             border-bottom: 1px solid rgba(0, 0, 0, 0.1);
@@ -204,10 +198,15 @@
         .modal-footer {
             border-top: 1px solid rgba(0, 0, 0, 0.1);
         }
+
+        @keyframes bounceIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
     </style>
 </head>
 <body>
-<!-- Sidebar -->
+
 <div class="sidebar-container">
     <div class="sidebar-header">
         <h4 class="text-white"><i class="bi bi-house-heart me-2"></i> FindMyAgent</h4>
@@ -216,8 +215,8 @@
     <div class="sidebar-profile">
         <img src="${pageContext.request.contextPath}/images/admin.png" class="profile-img rounded-circle" alt="Profile">
         <h5 class="text-white mb-1">${admin.name}</h5>
-        <p class="text-muted small mb-2">Admin ID: ${admin.id}</p>
-        <span class="admin-badge">Administrator</span>
+        <p class="text-white small mb-2">ID: ${admin.id}</p>
+        <span class="admin-badge">${admin.role}r</span>
     </div>
 
     <div class="sidebar-menu">
@@ -230,19 +229,19 @@
             <li class="nav-item">
                 <a class="nav-link" href="${pageContext.request.contextPath}/AdminUsers.jsp">
                     <i class="bi bi-people"></i>Users
-                    <span class="badge bg-primary ms-auto">${userCount}</span>
+                    <span class="badge bg-primary ms-auto">${stats.usersCount}</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="${pageContext.request.contextPath}/AdminAgents.jsp">
                     <i class="bi bi-person-badge"></i>Agents
-                    <span class="badge bg-success ms-auto">${agentCount}</span>
+                    <span class="badge bg-success ms-auto">${stats.agentsCount}</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="${pageContext.request.contextPath}/AdminAppointments.jsp">
                     <i class="bi bi-calendar"></i>Appointments
-                    <span class="badge bg-warning ms-auto">${appointmentCount}</span>
+                    <span class="badge bg-warning ms-auto">${stats.appointmentsCount}</span>
                 </a>
             </li>
         </ul>
@@ -266,7 +265,7 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h6 class="text-muted mb-2">Total Users</h6>
-                        <h3 class="mb-0">${userCount}</h3>
+                        <h3 class="mb-0">${stats.usersCount}</h3>
                     </div>
                     <div class="stat-icon">
                         <i class="bi bi-people"></i>
@@ -280,7 +279,7 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h6 class="text-muted mb-2">Active Agents</h6>
-                        <h3 class="mb-0">${agentCount}</h3>
+                        <h3 class="mb-0">${stats.agentsCount}</h3>
                     </div>
                     <div class="stat-icon">
                         <i class="bi bi-person-badge"></i>
@@ -294,7 +293,7 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h6 class="text-muted mb-2">Appointments</h6>
-                        <h3 class="mb-0">${appointmentCount}</h3>
+                        <h3 class="mb-0">${stats.appointmentsCount}</h3>
                     </div>
                     <div class="stat-icon">
                         <i class="bi bi-calendar-check"></i>
@@ -338,7 +337,7 @@
                         </button>
                     </div>
                     <div class="col-md-6">
-                        <button class="btn btn-outline-info w-100 mb-2" data-bs-toggle="modal" data-bs-target="#removeAgentModalModal">
+                        <button class="btn btn-outline-info w-100 mb-2" data-bs-toggle="modal" data-bs-target="#removeAgentModal">
                             <i class="bi bi-x"></i> Remove Agent
                         </button>
                     </div>
@@ -361,7 +360,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="${pageContext.request.contextPath}/admin" method="post" id="addUserForm">
+                <form action="${pageContext.request.contextPath}/admin-dashboard" method="post" id="addUserForm">
                     <input type="hidden" name="formSource" value="addUser">
                     <div class="mb-3">
                         <label for="name" class="form-label">Full Name</label>
@@ -393,7 +392,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn btn-primary">Add User</button>
+                <button type="submit" form="addUserForm" class="btn btn-primary">Add User</button>
             </div>
         </div>
     </div>
@@ -407,7 +406,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="${pageContext.request.contextPath}/admin" method="post" id="addAgentForm">
+                <form action="${pageContext.request.contextPath}/admin-dashboard" method="post" id="addAgentForm" enctype="multipart/form-data">
                     <input type="hidden" name="formSource" value="addAgent">
 
                     <div class="d-flex flex-column align-items-center mb-4">
@@ -543,11 +542,87 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Add Agent</button>
+                <button type="submit" form="addAgentForm" class="btn btn-primary">Add Agent</button>
             </div>
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="removeUserModal" tabindex="-1" aria-labelledby="removeUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="removeUserModalLabel">Remove User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="${pageContext.request.contextPath}/admin-dashboard" method="post" id="removeUserForm">
+                    <input type="hidden" name="formSource" value="removeUser">
+
+                    <div class="mb-3">
+                        <label for="userid" class="form-label">User ID</label>
+                        <input type="text" class="form-control" id="userid" name="userid" value="${param.userid}" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit"  form="removeUserForm" class="btn btn-primary">Remove User</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="removeAgentModal" tabindex="-1" aria-labelledby="removeAgentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="removeAgentModalLabel">Remove Agent</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="${pageContext.request.contextPath}/admin-dashboard" method="post" id="removeAgentForm">
+                    <input type="hidden" name="formSource" value="removeAgent">
+
+                    <div class="mb-3">
+                        <label for="agentId" class="form-label">Agent ID</label>
+                        <input type="text" class="form-control" id="agentId" name="agentId" value="${param.agentId}" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" form="removeAgentForm" class="btn btn-primary">Remove Agent</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="removeAppointmentModal" tabindex="-1" aria-labelledby="removeAppointmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="removeAppointmentModalLabel">Remove Appointment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="${pageContext.request.contextPath}/admin-dashboard" method="post" id="removeAppointmentForm">
+                    <input type="hidden" name="formSource" value="removeAppointment">
+
+                    <div class="mb-3">
+                        <label for="appointmentId" class="form-label">Appointment ID</label>
+                        <input type="text" class="form-control" id="appointmentId" name="appointmentId" value="${param.appointmentId}" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" form="removeAppointmentForm" class="btn btn-primary">Remove Appointment</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <div class="modal fade" id="createAppointmentModal" tabindex="-1" aria-labelledby="createAppointmentModalLabel" aria-hidden="true">
     <div class="modal-dialog">
@@ -557,7 +632,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="${pageContext.request.contextPath}/admin" method="post" id="createAppointmentFor">
+                <form action="${pageContext.request.contextPath}/admin-dashboard" method="post" id="createAppointmentFor">
                     <input type="hidden" name="formSource" value="addAppointment">
                     <div class="mb-3">
                         <label for="appointmentClient" class="form-label">Client</label>
@@ -613,20 +688,16 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="addAdminModalLabel">Add New User</h5>
+                <h5 class="modal-title" id="addAdminModalLabel">Add New Admin</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="${pageContext.request.contextPath}/admin" method="post" id="addAdminForm">
+                <form action="${pageContext.request.contextPath}/admin-dashboard" method="post" id="addAdminForm">
                     <input type="hidden" name="formSource" value="addAdmin">
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Full Name</label>
-                        <input type="tel" class="form-control" id="name" name="name" value="${param.name}" required>
-                    </div>
 
                     <div class="mb-3">
-                        <label for="contact" class="form-label">Contact Number</label>
-                        <input type="number" class="form-control" id="contact" name="contact" value="${param.contact}" required>
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" value="${param.name}" required>
                     </div>
 
                     <div class="mb-3">
@@ -641,19 +712,57 @@
                         <div class="form-text">Minimum 8 characters</div>
                     </div>
 
-                    <div class="mb-4">
+                    <div class="mb-3">
                         <label for="confirmPassword" class="form-label">Confirm Password</label>
                         <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contact" class="form-label">Contact Number</label>
+                        <input type="number" class="form-control" id="contact" name="contact" value="${param.contact}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Role</label>
+                        <select class="form-select" id="role" name="role" required>
+                            <option value="">Select Type</option>
+                            <option value="Admin">Admin</option>
+                            <option value="SuperAdmin">SuperAdmin</option>
+                            <option value="Moderator">Moderator</option>
+                        </select>
                     </div>
                 </form>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Add Admin</button>
+                <button type="submit" form="addAdminForm" class="btn btn-primary">Add Admin</button>
             </div>
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="resultModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-4">
+                <div id="resultIcon" style="font-size: 3rem;"></div>
+                <h4 id="resultMessage" class="my-3">${modalMessage}</h4>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<c:if test="${not empty modalMessage}">
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
+            resultModal.show();
+        });
+    </script>
+</c:if>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>

@@ -4,13 +4,15 @@ import java.io.*;
 import java.util.ArrayList;
 
 public class LoginHandler {
-    public  boolean isLoginSuccesfull(String email, String password, String role) throws IOException {
+    public boolean isLoginSuccesfull(String email, String password, String role) throws IOException {
         boolean loginSuccessfull = false;
-        String path;
+        String path = "";
         if (role.equals("user")) {
             path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\users.txt";
-        } else {
+        } else if (role.equals("agent")) {
             path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt";
+        } else if (role.equals("admin")) {
+            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\admins.txt";
         }
 
         try (BufferedReader br = new BufferedReader(new FileReader(path))) {
