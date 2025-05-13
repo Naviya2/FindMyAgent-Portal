@@ -213,8 +213,6 @@
                                 <option value="">Select Type</option>
                                 <option value="House">House</option>
                                 <option value="Apartment">Apartment</option>
-                                <option value="Condo">Condo</option>
-                                <option value="Townhouse">Townhouse</option>
                                 <option value="Land">Land</option>
                             </select>
                         </div>
@@ -254,14 +252,6 @@
                         <div class="col-md-4 mb-3">
                             <label class="form-label">State/Province*</label>
                             <input type="text" class="form-control" name="state" required>
-                        </div>
-                        <div class="col-md-4 mb-3">
-                            <label class="form-label">Zip/Postal Code*</label>
-                            <input type="text" class="form-control" name="zipCode" required>
-                        </div>
-                        <div class="col-md-4 mb-3">
-                            <label class="form-label">Country*</label>
-                            <input type="text" class="form-control" name="country" required>
                         </div>
                     </div>
 
@@ -322,19 +312,9 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="amenities" value="Fireplace" id="fireplace">
-                                    <label class="form-check-label" for="fireplace">Fireplace</label>
-                                </div>
-                                <div class="form-check">
                                     <input class="form-check-input" type="checkbox" name="amenities" value="Balcony" id="balcony">
                                     <label class="form-check-label" for="balcony">Balcony</label>
                                 </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="amenities" value="Pet Friendly" id="petFriendly">
-                                    <label class="form-check-label" for="petFriendly">Pet Friendly</label>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" name="amenities" value="Furnished" id="furnished">
                                     <label class="form-check-label" for="furnished">Furnished</label>
@@ -343,6 +323,8 @@
                                     <input class="form-check-input" type="checkbox" name="amenities" value="Air Conditioning" id="ac">
                                     <label class="form-check-label" for="ac">Air Conditioning</label>
                                 </div>
+                            </div>
+                            <div class="col-md-3">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" name="amenities" value="WiFi" id="wifi">
                                     <label class="form-check-label" for="wifi">WiFi</label>
@@ -352,13 +334,8 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Main Image*</label>
+                        <label class="form-label">Image</label>
                         <input type="file" class="form-control" name="mainImage" accept="image/*" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Additional Images (Max 5)</label>
-                        <input type="file" class="form-control" name="additionalImages" accept="image/*" multiple>
                     </div>
 
                     <input type="hidden" name="action" value="add">

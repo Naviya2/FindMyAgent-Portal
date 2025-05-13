@@ -178,7 +178,6 @@
       padding: 0 1rem 1rem;
     }
 
-    /* Responsive adjustments */
     @media (max-width: 992px) {
       .sidebar-container {
         margin-left: -100%;
@@ -194,7 +193,6 @@
       }
     }
 
-    /* Custom scrollbar */
     .sidebar-menu::-webkit-scrollbar {
       width: 5px;
     }
@@ -206,13 +204,11 @@
       background: transparent;
     }
 
-    /* Badge styling */
     .badge {
       font-weight: 500;
       padding: 0.35em 0.65em;
     }
 
-    /* Status badges */
     .badge-confirmed {
       background-color: #28a745;
     }
@@ -226,7 +222,7 @@
   </style>
 </head>
 <body>
-<!-- Sidebar -->
+
 <div class="sidebar-container">
   <div class="sidebar-header">
     <h4 class="text-white"><i class="bi bi-house-heart me-2"></i> FindMyAgent</h4>
@@ -235,9 +231,9 @@
   <div class="sidebar-profile">
     <img src="${pageContext.request.contextPath}/images/agents/${agent.image}" class="profile-img rounded-circle" alt="Profile">
     <h5 class="text-white mb-1">${agent.name}</h5>
-    <p class="text-muted small mb-2">Agent ID: ${agent.id}</p>
+    <p class="text-white small mb-2">Agent ID: ${agent.id}</p>
     <span class="rating-badge">
-        <i class="bi bi-star-fill"></i> ${agent.rating.toFixed(1)}
+        <i class="bi bi-star-fill"></i> ${agent.rating}
       </span>
   </div>
 
@@ -249,7 +245,7 @@
         </a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="${pageContext.request.contextPath}/Appointments.jsp">
+        <a class="nav-link" href="${pageContext.request.contextPath}/AgentAppointments.jsp">
           <i class="bi bi-calendar"></i>Appointments
           <span class="badge bg-danger ms-auto">${upcomingAppointments.size()}</span>
         </a>
@@ -275,7 +271,7 @@
   </div>
 
   <div class="sidebar-footer">
-    <a class="btn btn-outline-danger logout-btn" href="${pageContext.request.contextPath}/AgentLogin.jsp">
+    <a class="btn btn-outline-danger logout-btn" href="${pageContext.request.contextPath}/agent-login">
       <i class="bi bi-box-arrow-right me-2"></i>Logout
     </a>
   </div>
@@ -293,7 +289,7 @@
         <div class="d-flex justify-content-between align-items-center">
           <div>
             <h6 class="text-muted mb-2">Total Appointments</h6>
-            <h3 class="mb-0">0</h3>
+            <h3 class="mb-0">${appointments.count}</h3>
           </div>
           <div class="stat-icon">
             <i class="bi bi-calendar-check"></i>
@@ -307,7 +303,7 @@
         <div class="d-flex justify-content-between align-items-center">
           <div>
             <h6 class="text-muted mb-2">Client Reviews</h6>
-            <h3 class="mb-0">0</h3>
+            <h3 class="mb-0">${reviews.count}</h3>
           </div>
           <div class="stat-icon">
             <i class="bi bi-star"></i>
@@ -320,7 +316,7 @@
         <div class="d-flex justify-content-between align-items-center">
           <div>
             <h6 class="text-muted mb-2">Properties Listed</h6>
-            <h3 class="mb-0">0</h3>
+            <h3 class="mb-0">${properties.count}</h3>
           </div>
           <div class="stat-icon">
             <i class="bi bi-house"></i>
@@ -330,13 +326,12 @@
     </div>
   </div>
 
-  <!-- Upcoming Appointments -->
   <div class="dashboard-card p-4 mb-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h4 class="mb-0">
         <i class="bi bi-calendar-check text-primary me-2"></i>Upcoming Appointments
       </h4>
-      <a href="${pageContext.request.contextPath}/Appointments.jsp" class="btn btn-sm btn-outline-primary">View All</a>
+      <a href="${pageContext.request.contextPath}/UserAppointments.jsp" class="btn btn-sm btn-outline-primary">View All</a>
     </div>
 
     <div class="table-responsive">

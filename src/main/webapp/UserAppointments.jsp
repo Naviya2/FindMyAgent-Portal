@@ -177,14 +177,14 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <form id="newAppointmentForm">
+        <form action="${pageContext.request.contextPath}/user-appointments" method="post" id="newAppointmentForm">
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">Agent</label>
-              <select class="form-select" name="agentId" required>
+              <select class="form-select" name="agentName" required>
                 <option value="">Select Agent</option>
                 <c:forEach items="${agents}" var="agent">
-                  <option value="${agent.id}">${agent.name} (${agent.specialties[0]})</option>
+                  <option value="${agent.name}">${agent.name}</option>
                 </c:forEach>
               </select>
             </div>
@@ -230,7 +230,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="submitNewAppointment()">Schedule Appointment</button>
+        <button type="submit" form="newAppointmentForm" class="btn btn-primary">Schedule Appointment</button>
       </div>
     </div>
   </div>
@@ -299,6 +299,30 @@
     </div>
   </div>
 </div>
+
+<div class="modal fade" id="resultModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center p-4">
+        <div id="resultIcon" style="font-size: 3rem;"></div>
+        <h4 id="resultMessage" class="my-3">${modalMessage}</h4>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<c:if test="${not empty modalMessage}">
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
+      resultModal.show();
+    });
+  </script>
+</c:if>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>

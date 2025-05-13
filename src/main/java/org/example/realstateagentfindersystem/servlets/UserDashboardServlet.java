@@ -31,6 +31,16 @@ public class UserDashboardServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        String email = (String) session.getAttribute("email");
+        String password = (String) session.getAttribute("password");
+
+        HashMap<String, String> user = UserDashboardSessionHandler.userSession(email, password);
+
+        String userName = user.get("name");
+        HttpSession newSession = request.getSession(true);
+        newSession.setAttribute("userName", userName);
+        response.sendRedirect("user-appointments");
 
     }
 }

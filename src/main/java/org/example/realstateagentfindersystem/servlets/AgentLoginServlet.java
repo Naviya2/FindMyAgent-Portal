@@ -19,8 +19,11 @@ public class AgentLoginServlet extends HttpServlet {
         boolean isLoginSuccessfull = login.isLoginSuccesfull(email, password, "agent");
 
         if (isLoginSuccessfull) {
-            getServletContext().getRequestDispatcher("/AdminDashboard.jsp").forward(request, response);
-            LoginHandler.agentStatusUpdater(email, password);
+            HttpSession session = request.getSession();
+            session.setAttribute("email", email);
+            session.setAttribute("password", password);
+            response.sendRedirect("agent-dashboard");
+            LoginHandler.agentStatusUpdater(email, password, "Online");
         } else {
             request.setAttribute("error", "Email or Password is Incorrect !");
             request.getRequestDispatcher("AgentLogin.jsp").forward(request, response);
@@ -30,7 +33,12 @@ public class AgentLoginServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        String email = (String) session.getAttribute("email");
+        String password = (String) session.getAttribute("password");
+        LoginHandler.agentStatusUpdater(email, password, "Offline");
         getServletContext().getRequestDispatcher("/AgentLogin.jsp").forward(request, response);
+        session.invalidate();
     }
 
 }

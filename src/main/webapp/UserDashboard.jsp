@@ -551,7 +551,7 @@
           <h4 class="mb-0">
             <i class="bi bi-calendar-check text-primary me-2"></i>Upcoming Appointments
           </h4>
-          <a href="${pageContext.request.contextPath}/Appointments.jsp" class="btn btn-sm btn-outline-primary">Schedule New</a>
+          <a href="${pageContext.request.contextPath}/UserAppointments.jsp" class="btn btn-sm btn-outline-primary">Schedule New</a>
         </div>
 
         <div class="table-responsive">

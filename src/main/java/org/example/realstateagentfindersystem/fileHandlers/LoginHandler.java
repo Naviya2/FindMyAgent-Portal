@@ -31,7 +31,7 @@ public class LoginHandler {
         return loginSuccessfull;
     }
 
-    public static void agentStatusUpdater(String email, String password) {
+    public static void agentStatusUpdater(String email, String password, String status) {
         File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt");
         ArrayList<String> updatedLines = new ArrayList<>();
 
@@ -41,7 +41,7 @@ public class LoginHandler {
                 String[] parts = line.split("\\|");
 
                 if (parts[2].equals(email) && parts[3].equals(password)) {
-                    parts[16] = "Online";
+                    parts[16] = status;
                     line = String.join("|", parts);
                 }
                 updatedLines.add(line);

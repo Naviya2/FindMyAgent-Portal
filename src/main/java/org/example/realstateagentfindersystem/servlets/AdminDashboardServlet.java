@@ -162,7 +162,7 @@ public class AdminDashboardServlet extends HttpServlet {
             reloadCurrentSession(request);
             request.getRequestDispatcher("/AdminDashboard.jsp").forward(request, response);
 
-        }else if (formSource.equals("removeAppointment")) {
+        } else if (formSource.equals("removeAppointment")) {
             String appointmentId = request.getParameter("appointmentId");
             boolean isRemoved = false;
             try {
