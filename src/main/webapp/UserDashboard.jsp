@@ -214,22 +214,21 @@
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link ${pageContext.request.requestURI.endsWith('/UserAppointments.jsp') ? 'btn-primary active' : 'btn-outline-primary'}"
-                 href="${pageContext.request.contextPath}/UserAppointments.jsp">
+              <a class="nav-link ${pageContext.request.requestURI.endsWith('/user-appointments') ? 'btn-primary active' : 'btn-outline-primary'}"
+                 href="${pageContext.request.contextPath}/user-appointments">
                 <i class="bi bi-calendar me-2"></i>Appointments
-                <span class="badge bg-danger ms-2">${appointments.size()}</span>
+                <span class="badge bg-danger ms-2">${appointments_count}</span>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link ${pageContext.request.requestURI.endsWith('/UserProperties.jsp') ? 'btn-primary active' : 'btn-outline-primary'}"
-                 href="${pageContext.request.contextPath}/UserProperties.jsp">
+              <a class="nav-link ${pageContext.request.requestURI.endsWith('/user-properties') ? 'btn-primary active' : 'btn-outline-primary'}"
+                 href="${pageContext.request.contextPath}/user-properties">
                 <i class="bi bi-house-heart me-2"></i>Properties
-                <span class="badge bg-danger ms-2">${appointments.size()}</span>
               </a>
             </li>
             <li class="nav-item">
               <a class="nav-link ${pageContext.request.requestURI.endsWith('/UserSettings.jsp') ? 'active' : ''}"
-                 href="${pageContext.request.contextPath}/UserSettings.jsp">
+                 href="${pageContext.request.contextPath}/user-settings">
                 <i class="bi bi-gear me-2"></i>Settings
               </a>
             </li>
@@ -237,7 +236,7 @@
         </div>
 
         <div class="sidebar-footer">
-          <a class="btn btn-outline-danger logout-btn" href="${pageContext.request.contextPath}/UserLogin.jsp">
+          <a class="btn btn-outline-danger logout-btn" href="${pageContext.request.contextPath}/user-login">
             <i class="bi bi-box-arrow-right me-2"></i>Logout
           </a>
         </div>
@@ -245,17 +244,16 @@
     </div>
 
     <div class="col-md-9">
-      <!-- Search and Filter Section -->
       <div class="dashboard-card p-4 mb-4">
         <div class="row">
           <div class="col-md-8">
             <div class="search-container">
               <i class="bi bi-search"></i>
-              <input type="text" class="form-control" placeholder="Search Agents..." id="agentSearch">
+              <input type="text" class="form-control" placeholder="Search Agents..." id="agentSearch" name="agentSearch">
             </div>
           </div>
           <div class="col-md-4">
-            <select class="form-select" id="agentSort">
+            <select class="form-select" id="agentSort" name="agentSort">
               <option selected>Sort by: Default</option>
               <option>Highest Rating</option>
               <option>Lowest Rating</option>
@@ -328,6 +326,11 @@
                         <button class="btn btn-outline-secondary w-100 mb-3" data-bs-toggle="modal" data-bs-target="#reviewModal${loop.index}">
                           <i class="bi bi-pencil-square me-1"></i> Add Review
                         </button>
+                        <a class="btn btn-primary" href="${pageContext.request.contextPath}/user-reviews">
+                          <i class="bi bi-list-ul me-1"></i> View All Reviews
+                          <input type="hidden" name="agentEmail" value="${agent.email}">
+                          <input type="hidden" name="agentPassword" value="${agent.password}">
+                        </a>
                       </div>
                       <div class="col-md-8">
                         <div class="mb-4">
@@ -402,13 +405,13 @@
                               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                           </div>
                           <div class="modal-body">
-                              <form id="newReviewForm" action="${pageContext.request.contextPath}/reviews" method="POST">
-                                  <input type="hidden" name="agentId" value="${agent.id}">
+                              <form id="newReviewForm" action="${pageContext.request.contextPath}/user-dashboard" method="POST">
+                                  <input type="hidden" name="agentName" value="${agent.name}">
 
                                   <div class="mb-4 text-center">
                                       <h5>How would you rate your experience?</h5>
                                       <div class="star-rating">
-                                          <!-- Note the reversed order of stars for CSS sibling selector to work -->
+
                                           <input type="radio" id="star5-${loop.index}" name="rating" value="5" required>
                                           <label for="star5-${loop.index}" title="5 stars"><i class="bi bi-star-fill"></i></label>
 
@@ -433,7 +436,7 @@
 
                                   <div class="mb-3">
                                       <label class="form-label">Your Review*</label>
-                                      <textarea class="form-control" name="review" rows="5" placeholder="Share details of your experience with this agent" required></textarea>
+                                      <textarea class="form-control" name="content" rows="5" placeholder="Share details of your experience with this agent" required></textarea>
                                   </div>
 
                                   <div class="mb-3">
@@ -456,11 +459,11 @@
                                           I would recommend this agent to others
                                       </label>
                                   </div>
+                                <div class="modal-footer">
+                                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                  <button type="submit" name="action" value="addReview" class="btn btn-primary">Submit Review</button>
+                                </div>
                               </form>
-                          </div>
-                          <div class="modal-footer">
-                              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                              <button type="submit" form="newReviewForm" class="btn btn-primary">Submit Review</button>
                           </div>
                       </div>
                   </div>
@@ -475,20 +478,11 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                   </div>
                   <div class="modal-body">
-                    <form id="appointmentForm${loop.index}">
+                    <form action="${pageContext.request.contextPath}/user-dashboard" method="post" id="appointmentForm${loop.index}">
                       <input type="hidden" name="agentId" value="${agent.id}">
                       <div class="mb-3">
                         <label class="form-label">Agent</label>
-                        <input type="text" class="form-control" value="${agent.name}" readonly>
-                      </div>
-                      <div class="mb-3">
-                        <label class="form-label">Property (Optional)</label>
-                        <select class="form-select" name="propertyId">
-                          <option value="">Select a property</option>
-                          <c:forEach items="${properties}" var="property">
-                            <option value="${property.id}">${property.address}</option>
-                          </c:forEach>
-                        </select>
+                        <input type="text" class="form-control" name="agentName" value="${agent.name}" readonly>
                       </div>
                       <div class="mb-3">
                         <label class="form-label">Appointment Type</label>
@@ -498,6 +492,14 @@
                           <option value="In-Person Viewing">In-Person Viewing</option>
                           <option value="Consultation">Consultation</option>
                           <option value="Document Signing">Document Signing</option>
+                        </select>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <label class="form-label">Priority</label>
+                        <select class="form-select" name="priority">
+                          <option value="Normal">Normal</option>
+                          <option value="High">High</option>
+                          <option value="Urgent">Urgent</option>
                         </select>
                       </div>
                       <div class="mb-3">
@@ -512,11 +514,11 @@
                         <label class="form-label">Notes (Optional)</label>
                         <textarea class="form-control" name="notes" rows="3"></textarea>
                       </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" name="action" value="createAppointment" class="btn btn-primary">Schedule</button>
+                      </div>
                     </form>
-                  </div>
-                  <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary" onclick="submitAppointment(${loop.index})">Schedule</button>
                   </div>
                 </div>
               </div>
@@ -524,154 +526,33 @@
           </c:forEach>
         </div>
       </div>
+    </div>
+  </div>
+</div>
 
-      <div class="col-md-9">
-        <div class="dashboard-card p-4 mb-4">
-          <h4><i class="bi bi-house-heart text-primary me-2"></i> Recommended Properties</h4>
-          <div class="row mt-3">
-            <c:forEach items="${properties}" var="property">
-              <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                  <img src="${property.imageUrl}" class="card-img-top" alt="Property">
-                  <div class="card-body">
-                    <h5 class="card-title">${property.price}</h5>
-                    <p class="card-text">${property.address}</p>
-                    <a href="#" class="btn btn-sm btn-outline-primary">View Details</a>
-                  </div>
-                </div>
-              </div>
-            </c:forEach>
-          </div>
-        </div>
+<div class="modal fade" id="resultModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center p-4">
+        <div id="resultIcon" style="font-size: 3rem;"></div>
+        <h4 id="resultMessage" class="my-3">${modalMessage}</h4>
       </div>
-
-      <!-- Appointments Section -->
-      <div class="dashboard-card p-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h4 class="mb-0">
-            <i class="bi bi-calendar-check text-primary me-2"></i>Upcoming Appointments
-          </h4>
-          <a href="${pageContext.request.contextPath}/UserAppointments.jsp" class="btn btn-sm btn-outline-primary">Schedule New</a>
-        </div>
-
-        <div class="table-responsive">
-          <table class="table table-hover align-middle">
-            <thead>
-            <tr>
-              <th>Date & Time</th>
-              <th>Agent</th>
-              <th>Property</th>
-              <th>Type</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-            <c:forEach items="${appointments}" var="appointment">
-              <tr>
-                <td>${appointment.dateTime}</td>
-                <td>
-                  <div class="d-flex align-items-center">
-                    <img src="${appointment.agentImage}" class="rounded-circle me-2" width="30" alt="Agent">
-                      ${appointment.agentName}
-                  </div>
-                </td>
-                <td>${appointment.propertyAddress}</td>
-                <td>${appointment.type}</td>
-                <td>
-                  <span class="badge rounded-pill ${appointment.status == 'Confirmed' ? 'bg-success' : 'bg-warning text-dark'}">
-                      ${appointment.status}
-                  </span>
-                </td>
-                <td>
-                  <div class="btn-group btn-group-sm">
-                    <button class="btn btn-outline-secondary">
-                      <i class="bi bi-pencil"></i>
-                    </button>
-                    <button class="btn btn-outline-danger">
-                      <i class="bi bi-trash"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </c:forEach>
-            </tbody>
-          </table>
-        </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
       </div>
     </div>
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  // Function to handle appointment submission
-  function submitAppointment(index) {
-    const form = document.getElementById(`appointmentForm${index}`);
-    const formData = new FormData(form);
-
-    fetch('${pageContext.request.contextPath}/api/appointments', {
-      method: 'POST',
-      body: formData
-    })
-            .then(response => {
-              if (response.ok) {
-                alert('Appointment scheduled successfully!');
-                const modal = bootstrap.Modal.getInstance(document.getElementById(`appointmentModal${index}`));
-                modal.hide();
-                window.location.reload();
-              } else {
-                throw new Error('Failed to schedule appointment');
-              }
-            })
-            .catch(error => {
-              console.error('Error:', error);
-              alert('Error scheduling appointment. Please try again.');
-            });
-  }
-
-  // Initialize date picker to only allow future dates
-  document.addEventListener('DOMContentLoaded', function() {
-    const today = new Date().toISOString().split('T')[0];
-    document.querySelectorAll('input[type="date"]').forEach(input => {
-      input.min = today;
+<c:if test="${not empty modalMessage}">
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
+      resultModal.show();
     });
+  </script>
+</c:if>
 
-    // Agent search functionality
-    const agentSearch = document.getElementById('agentSearch');
-    const agentSort = document.getElementById('agentSort');
-    const agentsContainer = document.getElementById('agentsContainer');
-
-    agentSearch.addEventListener('input', filterAgents);
-    agentSort.addEventListener('change', filterAgents);
-
-    function filterAgents() {
-      const searchTerm = agentSearch.value.toLowerCase();
-      const sortBy = agentSort.value;
-
-      // In a real application, you would make an AJAX call here
-      // This is just a client-side simulation
-      const agentCards = agentsContainer.querySelectorAll('.col-md-4');
-
-      agentCards.forEach(card => {
-        const name = card.querySelector('.card-title').textContent.toLowerCase();
-        const matchesSearch = name.includes(searchTerm);
-        card.style.display = matchesSearch ? 'block' : 'none';
-      });
-
-    }
-  });
-
-  document.addEventListener('DOMContentLoaded', function() {
-      const stars = document.querySelectorAll('.star-rating label');
-      stars.forEach(star => {
-          star.addEventListener('click', function() {
-              const ratingInput = this.previousElementSibling;
-              ratingInput.checked = true;
-          });
-      });
-
-  });
-</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

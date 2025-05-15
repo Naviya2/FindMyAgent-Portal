@@ -46,6 +46,8 @@ public class UserDashboardSessionHandler {
 
                 agentsDetails.put("id", parts[0]);
                 agentsDetails.put("name", parts[1]);
+                agentsDetails.put("email", parts[2]);
+                agentsDetails.put("password", parts[3]);
                 agentsDetails.put("licenseNumber", parts[4]);
                 agentsDetails.put("agency", parts[5]);
                 agentsDetails.put("location", parts[6]);

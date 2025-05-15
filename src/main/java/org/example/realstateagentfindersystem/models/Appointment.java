@@ -11,12 +11,13 @@ public class Appointment {
     private String appointmentDate;
     private String appointmentTime;
     private String specialNotes;
+    private String status;
 
     public Appointment() {
 
     }
 
-    public Appointment(String appointmentAgentName, String appointmentCreatedUserName, String appointmentType, String priority, String appointmentDate, String appointmentTime, String specialNotes) {
+    public Appointment(String appointmentAgentName, String appointmentCreatedUserName, String appointmentType, String priority, String appointmentDate, String appointmentTime, String specialNotes, String status) {
         this.appointmentId = generateAppointmentId() ;
         this.appointmentAgentName = appointmentAgentName;
         this.appointmentCreatedUserName = appointmentCreatedUserName;
@@ -25,6 +26,7 @@ public class Appointment {
         this.appointmentDate = appointmentDate;
         this.appointmentTime = appointmentTime;
         this.specialNotes = specialNotes;
+        this.status = status;
     }
 
     public String getAppointmentId() {
@@ -89,6 +91,14 @@ public class Appointment {
 
     public void setSpecialNotes(String specialNotes) {
         this.specialNotes = specialNotes;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public String generateAppointmentId() {

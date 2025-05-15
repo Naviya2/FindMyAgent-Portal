@@ -138,7 +138,7 @@
           <c:forEach items="${properties}" var="property">
             <div class="col-md-6 col-lg-4 mb-4">
               <div class="card property-card">
-                <img src="${property.imageUrl}" class="card-img-top property-img" alt="${property.title}">
+                <img src="${pageContext.request.contextPath}/images/properties/${property.image}" class="card-img-top property-img" alt="${property.title}">
                 <div class="card-body">
                   <div class="d-flex justify-content-between align-items-start mb-2">
                     <h5 class="card-title mb-0">${property.title}</h5>
@@ -160,12 +160,9 @@
                   </div>
 
                   <div class="mb-3">
-                    <c:forEach items="${property.amenities}" var="amenity" end="3">
+                    <c:forEach items="${property.amenities}" var="amenity">
                       <span class="amenity-badge">${amenity}</span>
                     </c:forEach>
-                    <c:if test="${property.amenities.size() > 3}">
-                      <span class="amenity-badge">+${property.amenities.size() - 3} more</span>
-                    </c:if>
                   </div>
                 </div>
               </div>

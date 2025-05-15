@@ -21,7 +21,9 @@ public class AgentDashboardServlet extends HttpServlet {
         String password = (String) session.getAttribute("password");
 
         HashMap<String, String> agentDetails = AgentDashboardFileHandler.agentSession(email, password);
+        HashMap<String, Integer> stats = AgentDashboardFileHandler.agentDashboardStats(agentDetails.get("name"));
         request.setAttribute("agent", agentDetails);
+        request.setAttribute("count", stats);
         getServletContext().getRequestDispatcher("/AgentDashboard.jsp").forward(request, response);
     }
 

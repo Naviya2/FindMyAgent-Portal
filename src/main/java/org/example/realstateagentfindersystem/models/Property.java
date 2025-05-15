@@ -3,6 +3,7 @@ package org.example.realstateagentfindersystem.models;
 public class Property {
     private String propertyTitle;
     private String propertyType;
+    private String addedByAgent;
     private double price;
     private String status;
     private String address;
@@ -11,14 +12,16 @@ public class Property {
     private int bedroomCount;
     private int bathroomCount;
     private double size;
+    private String builtYear;
     private String[] amenities;
     private String propertyImage;
 
     public Property() {}
 
-    public Property(String propertyTitle, String propertyType, double price, String status, String address, String city, String province, int bedroomCount, int bathroomCount, double size, String[] amenities, String propertyImage) {
+    public Property(String propertyTitle, String propertyType, String addedByAgent, double price, String status, String address, String city, String province, int bedroomCount, int bathroomCount, double size, String builtYear, String[] amenities) {
         this.propertyTitle = propertyTitle;
         this.propertyType = propertyType;
+        this.addedByAgent = addedByAgent;
         this.price = price;
         this.status = status;
         this.address = address;
@@ -27,8 +30,8 @@ public class Property {
         this.bedroomCount = bedroomCount;
         this.bathroomCount = bathroomCount;
         this.size = size;
+        this.builtYear = builtYear;
         this.amenities = amenities;
-        this.propertyImage = propertyImage;
     }
 
     public String getPropertyTitle() {
@@ -37,6 +40,10 @@ public class Property {
 
     public String getPropertyType() {
         return propertyType;
+    }
+
+    public String getAddedByAgent() {
+        return addedByAgent;
     }
 
     public double getPrice() {
@@ -67,6 +74,10 @@ public class Property {
         return bathroomCount;
     }
 
+    public String getBuiltYear() {
+        return builtYear;
+    }
+
     public double getSize() {
         return size;
     }
@@ -75,7 +86,13 @@ public class Property {
         return amenities;
     }
 
+    public void setPropertyImage(String propertyImage) {
+        this.propertyImage = propertyImage;
+    }
+
     public String getPropertyImage() {
         return propertyImage;
     }
+
+
 }

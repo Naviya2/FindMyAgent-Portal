@@ -10,14 +10,14 @@ public class Agent extends User {
     private String propertiesSold;
     private String experience;
     private String bio;
-    private int reviewsCount;
+    private double rating;
     private String[] languages;
     private String[] specialization;
     private String agentImage;
 
     public Agent() {}
 
-    public Agent(String name, String contactNumber, String email, String password, LocalDate date, String licenseNumber, String agency, String location, String propertiesSold, String experience,String bio, int reviewsCount, String[] languages, String[] specialization) {
+    public Agent(String name, String contactNumber, String email, String password, LocalDate date, String licenseNumber, String agency, String location, String propertiesSold, String experience,String bio, double rating, String[] languages, String[] specialization) {
         super(name, contactNumber, email, password, date);
         super.userId = generateUserId();
         this.licenseNumber = licenseNumber;
@@ -26,7 +26,7 @@ public class Agent extends User {
         this.propertiesSold = propertiesSold;
         this.experience = experience;
         this.bio = bio;
-        this.reviewsCount = reviewsCount;
+        this.rating = rating;
         this.languages = languages;
         this.specialization = specialization;
     }
@@ -79,12 +79,12 @@ public class Agent extends User {
         this.bio = bio;
     }
 
-    public int getReviewsCount() {
-        return reviewsCount;
+    public double getRating() {
+        return rating;
     }
 
-    public void setReviewsCount(int reviewsCount) {
-        this.reviewsCount = reviewsCount;
+    public void setRating(double rating) {
+        this.rating = rating;
     }
 
     public String[] getLanguages() {

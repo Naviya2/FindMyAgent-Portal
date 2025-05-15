@@ -18,15 +18,34 @@ public class AgentDashboardFileHandler {
                 if (parts[2].equals(email) && parts[3].equals(password)) {
                     String agentId = parts[0];
                     String name = parts[1];
-                    String image = parts[14];
+                    String licenseNumber = parts[4];
+                    String agency = parts[5];
+                    String location = parts[6];
+                    String propertiesSold = parts[7];
+                    String experience = parts[8];
+                    String bio = parts[9];
                     String rating = parts[10];
                     String contactNumber = parts[11];
+                    String languages = parts[12];
+                    String specialties = parts[13];
+                    String image = parts[14];
 
-                    agentDetails.put("image", image);
+
                     agentDetails.put("id", agentId);
                     agentDetails.put("name", name);
+                    agentDetails.put("email", email);
+                    agentDetails.put("password", password);
+                    agentDetails.put("licenseNumber", licenseNumber);
+                    agentDetails.put("agency", agency);
+                    agentDetails.put("location", location);
+                    agentDetails.put("propertiesSold", propertiesSold);
+                    agentDetails.put("experience", experience);
+                    agentDetails.put("bio", bio);
                     agentDetails.put("rating", rating);
                     agentDetails.put("contact", contactNumber);
+                    agentDetails.put("languages", languages);
+                    agentDetails.put("specialties", specialties);
+                    agentDetails.put("image", image);
                     break;
                 }
             }
@@ -34,5 +53,60 @@ public class AgentDashboardFileHandler {
             System.out.println("Error : " + e.getMessage());
         }
         return agentDetails;
+    }
+
+    //me
+    public static HashMap<String, Integer> agentDashboardStats(String name) {
+        HashMap<String, Integer> stats = new HashMap<>();
+
+        File appointments = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\appointments.txt");
+        File reviews = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\reviews.txt");
+        File properties = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\properties.txt");
+
+        int appointmentsCount = 0;
+        int reviewsCount = 0;
+        int propertiesCount = 0;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(appointments))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                if (parts[1].equals(name)) {
+                    appointmentsCount ++;
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error : "+e.getMessage());
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(reviews))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                if (parts[3].equals(name)) {
+                    reviewsCount ++;
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error : "+e.getMessage());
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(properties))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                if (parts[2].equals(name)) {
+                    propertiesCount++;
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error : "+e.getMessage());
+        }
+
+        stats.put("appointmentsCount", appointmentsCount);
+        stats.put("reviewsCount", reviewsCount);
+        stats.put("propertiesCount", propertiesCount);
+
+        return stats;
     }
 }

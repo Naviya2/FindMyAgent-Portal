@@ -240,30 +240,30 @@
   <div class="sidebar-menu">
     <ul class="nav flex-column">
       <li class="nav-item">
-        <a class="nav-link active" href="${pageContext.request.contextPath}/AgentDashboard.jsp">
+        <a class="nav-link active" href="${pageContext.request.contextPath}/agent-dashboard">
           <i class="bi bi-speedometer2"></i>Dashboard
         </a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="${pageContext.request.contextPath}/AgentAppointments.jsp">
+        <a class="nav-link" href="${pageContext.request.contextPath}/agent-appointments">
           <i class="bi bi-calendar"></i>Appointments
-          <span class="badge bg-danger ms-auto">${upcomingAppointments.size()}</span>
+          <span class="badge bg-danger ms-auto">${count.appointmentsCount}</span>
         </a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="${pageContext.request.contextPath}/AgentReviews.jsp">
+        <a class="nav-link" href="${pageContext.request.contextPath}/agent-reviews">
           <i class="bi bi-chat-square-text"></i>Reviews
-          <span class="badge bg-primary ms-auto">${reviews.size}</span>
+          <span class="badge bg-primary ms-auto">${count.reviewsCount}</span>
         </a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="${pageContext.request.contextPath}/AgentProperties.jsp">
+        <a class="nav-link" href="${pageContext.request.contextPath}/agent-properties">
           <i class="bi bi-house me-2"></i>Properties
-          <span class="badge bg-success ms-2">${agentProperties.size()}</span>
+          <span class="badge bg-success ms-auto">${count.propertiesCount}</span>
         </a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="${pageContext.request.contextPath}/AgentSettings.jsp">
+        <a class="nav-link" href="${pageContext.request.contextPath}/agent-settings">
           <i class="bi bi-gear"></i>Settings
         </a>
       </li>
@@ -289,7 +289,7 @@
         <div class="d-flex justify-content-between align-items-center">
           <div>
             <h6 class="text-muted mb-2">Total Appointments</h6>
-            <h3 class="mb-0">${appointments.count}</h3>
+            <h3 class="mb-0">${count.appointmentsCount}</h3>
           </div>
           <div class="stat-icon">
             <i class="bi bi-calendar-check"></i>
@@ -303,7 +303,7 @@
         <div class="d-flex justify-content-between align-items-center">
           <div>
             <h6 class="text-muted mb-2">Client Reviews</h6>
-            <h3 class="mb-0">${reviews.count}</h3>
+            <h3 class="mb-0">${count.reviewsCount}</h3>
           </div>
           <div class="stat-icon">
             <i class="bi bi-star"></i>
@@ -316,7 +316,7 @@
         <div class="d-flex justify-content-between align-items-center">
           <div>
             <h6 class="text-muted mb-2">Properties Listed</h6>
-            <h3 class="mb-0">${properties.count}</h3>
+            <h3 class="mb-0">${count.propertiesCount}</h3>
           </div>
           <div class="stat-icon">
             <i class="bi bi-house"></i>
@@ -331,7 +331,7 @@
       <h4 class="mb-0">
         <i class="bi bi-calendar-check text-primary me-2"></i>Upcoming Appointments
       </h4>
-      <a href="${pageContext.request.contextPath}/UserAppointments.jsp" class="btn btn-sm btn-outline-primary">View All</a>
+      <a href="${pageContext.request.contextPath}/agent-appointments" class="btn btn-sm btn-outline-primary">View All</a>
     </div>
 
     <div class="table-responsive">
@@ -385,7 +385,7 @@
       <h4 class="mb-0">
         <i class="bi bi-chat-square-text text-primary me-2"></i>Recent Reviews
       </h4>
-      <a href="${pageContext.request.contextPath}/AgentReviews.jsp" class="btn btn-sm btn-outline-primary">View All</a>
+      <a href="${pageContext.request.contextPath}/agent-reviews" class="btn btn-sm btn-outline-primary">View All</a>
     </div>
 
     <div class="row">

@@ -46,7 +46,7 @@ public class RegistrationHandler {
         String propertiesSold = agent.getPropertiesSold();
         String experience = agent.getExperience();
         String bio = agent.getBio();
-        String reviewsCount = Integer.toString(agent.getReviewsCount());
+        String reviewsCount = Double.toString(agent.getRating());
         String[] languages = agent.getLanguages();
         String[] specialties = agent.getSpecialization();
         String password = agent.getPassword();

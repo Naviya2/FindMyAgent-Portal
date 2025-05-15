@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import org.example.realstateagentfindersystem.fileHandlers.AdminDashboardFileHandler;
 import org.example.realstateagentfindersystem.fileHandlers.AppointmentsFileHandler;
 import org.example.realstateagentfindersystem.fileHandlers.UserDashboardSessionHandler;
 import org.example.realstateagentfindersystem.models.Appointment;
@@ -19,42 +20,80 @@ public class UserAppointmentsServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        ArrayList<HashMap<String, String>>  agents = UserDashboardSessionHandler.agentsList();
-        request.setAttribute("agents", agents);
+        reloadSession(request);
         request.getRequestDispatcher("/UserAppointments.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws  ServletException, IOException {
+        String method = request.getParameter("action");
+        String modalMessage = "";
 
-        String agentName = request.getParameter("agentName");
-        String type = request.getParameter("appointmentType");
-        String priority = request.getParameter("priority");
-        String date = request.getParameter("appointmentDate");
-        String time = request.getParameter("appointmentTime");
-        String notes = request.getParameter("notes");
+        //delete an appointment in user appointment form
+        if (method.equals("CREATE")) {
+            String agentName = request.getParameter("agentName");
+            String type = request.getParameter("appointmentType");
+            String priority = request.getParameter("priority");
+            String date = request.getParameter("appointmentDate");
+            String time = request.getParameter("appointmentTime");
+            String notes = request.getParameter("notes");
 
-        HttpSession session = request.getSession();
-        String createdUser = (String) session.getAttribute("userName");
+            HttpSession session = request.getSession(false);
+            String email = (String) session.getAttribute("email");
+            String password = (String) session.getAttribute("password");
 
-        Appointment appointment = new Appointment();
-        appointment.setAppointmentId();
-        appointment.setAppointmentAgentName(agentName);
-        appointment.setAppointmentCreatedUserName(createdUser);
-        appointment.setAppointmentType(type);
-        appointment.setPriority(priority);
-        appointment.setAppointmentDate(date);
-        appointment.setAppointmentTime(time);
-        appointment.setSpecialNotes(notes);
+            HashMap<String, String> user = UserDashboardSessionHandler.userSession(email, password);
+            String userName = user.get("name");
 
-        boolean isAppointmentCreated = AppointmentsFileHandler.createAppointment(appointment);
+            Appointment appointment = new Appointment();
+            appointment.setAppointmentId();
+            appointment.setAppointmentAgentName(agentName);
+            appointment.setAppointmentCreatedUserName(userName);
+            appointment.setAppointmentType(type);
+            appointment.setPriority(priority);
+            appointment.setAppointmentDate(date);
+            appointment.setAppointmentTime(time);
+            appointment.setSpecialNotes(notes);
+            appointment.setStatus("Pending");
 
-        if (isAppointmentCreated) {
-            request.setAttribute("modalMessage", "Appointment Created Successfully ✅");
+            boolean isAppointmentCreated = AppointmentsFileHandler.createAppointment(appointment);
+
+            if (isAppointmentCreated) {
+                modalMessage = "Appointment Created Successfully ✅";
+            } else {
+                modalMessage = "Failed to Create Appointment ❌";
+            }
+
+            //delete an appointment in user appointment form
+        } else if (method.equals("DELETE")) {
+            String appointmentId = request.getParameter("appointmentId");
+            boolean isDeleted = AdminDashboardFileHandler.remove(appointmentId);
+
+            if (isDeleted) {
+                modalMessage = "Appointment Deleted Successfully ✅";
+            } else {
+                modalMessage = "Failed to Delete Appointment ❌";
+            }
         } else {
-            request.setAttribute("modalMessage", "Failed to Create Appointment ❌");
+            modalMessage = "Error !!";
         }
+        request.setAttribute("modalMessage", modalMessage);
+        reloadSession(request);
         request.getRequestDispatcher("/UserAppointments.jsp").forward(request, response);
+    }
+
+    public void reloadSession(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        String email = (String) session.getAttribute("email");
+        String password = (String) session.getAttribute("password");
+        HashMap<String, String> user = UserDashboardSessionHandler.userSession(email, password);
+
+        String userName = user.get("name");
+        ArrayList<HashMap<String, String>> appointments = AppointmentsFileHandler.getAppointmentsListForUser(userName);
+        request.setAttribute("appointments", appointments);
+
+        ArrayList<HashMap<String, String>> agents = UserDashboardSessionHandler.agentsList();
+        request.setAttribute("agents", agents);
     }
 
 }

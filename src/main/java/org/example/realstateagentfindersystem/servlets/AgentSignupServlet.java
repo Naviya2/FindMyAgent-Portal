@@ -48,7 +48,7 @@ public class AgentSignupServlet extends HttpServlet {
             request.getRequestDispatcher("/AgentSignup.jsp").forward(request, response);
         }
 
-        Agent agent = new Agent(name, contact, email, password, date, licenseNumber, agency, location, propertiesSold, experience, bio, 0, languages, specialties);
+        Agent agent = new Agent(name, contact, email, password, date, licenseNumber, agency, location, propertiesSold, experience, bio, 0.0, languages, specialties);
 
         //Saving the image in the src/image/agents directory
         Part file = request.getPart("profileImage");

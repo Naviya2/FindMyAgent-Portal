@@ -86,6 +86,13 @@
         .star-rating label:hover ~ label {
             color: #ffc107;
         }
+
+        .specialty-badge {
+            background-color: #e9ecef;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
     </style>
 </head>
 <body>
@@ -98,35 +105,34 @@
         <div class="col-md-10">
             <div class="dashboard-card p-4 mb-4">
                 <div class="row">
-                    <!-- Agent Profile Section -->
                     <div class="col-md-4">
                         <div class="agent-profile">
-                            <img src="https://randomuser.me/api/portraits/women/65.jpg" class="agent-img mb-3" alt="Agent Profile">
-                            <h3>Sarah Johnson</h3>
+                            <img src="${pageContext.request.contextPath}/images/agents/${agent.image}" class="agent-img mb-3" alt="Agent Profile">
+                            <h3>${agent.name}</h3>
                             <p class="text-muted">Real Estate Agent</p>
                             <div class="mb-3">
-                                <span class="average-rating">4.8</span>
+                                <span class="average-rating">${agent.rating}</span>
                                 <div class="rating mb-2">
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-half"></i>
+                                    <c:forEach begin="1" end="${agent.rating}">
+                                        <i class="bi bi-star-fill"></i>
+                                    </c:forEach>
+                                    <c:forEach begin="${agent.rating + 1}" end="5">
+                                        <i class="bi bi-star"></i>
+                                    </c:forEach>
                                 </div>
-                                <p class="text-muted small">Based on 24 reviews</p>
+                                <p class="text-muted small">Based on ${count.all} reviews</p>
                             </div>
                             <div class="d-flex justify-content-center gap-2 mb-3">
-                                <span class="badge bg-primary">Residential</span>
-                                <span class="badge bg-success">Commercial</span>
-                                <span class="badge bg-info">Luxury</span>
+                                <c:forEach items="${agent.specialties}" var="specialty">
+                                    <span class="specialty-badge">${specialty}</span>
+                                </c:forEach>
                             </div>
                             <p class="text-muted">
-                                <i class="bi bi-geo-alt"></i> Serving New York and surrounding areas
+                                <i class="bi bi-geo-alt"></i> Serving ${agent.location} and surrounding areas
                             </p>
                         </div>
                     </div>
 
-                    <!-- Reviews Section -->
                     <div class="col-md-8">
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <h4 class="mb-0">
@@ -140,19 +146,19 @@
                                 <div class="card p-3 mb-3">
                                     <div class="d-flex justify-content-between">
                                         <span>5 stars</span>
-                                        <span>18</span>
+                                        <span>${count.stars5}</span>
                                     </div>
                                     <div class="progress" style="height: 8px;">
-                                        <div class="progress-bar bg-warning" style="width: 75%"></div>
+                                        <div class="progress-bar bg-warning" style="width: ${(count.stars5/count.all)*100}%"></div>
                                     </div>
                                 </div>
                                 <div class="card p-3 mb-3">
                                     <div class="d-flex justify-content-between">
                                         <span>4 stars</span>
-                                        <span>4</span>
+                                        <span>${count.stars4}</span>
                                     </div>
                                     <div class="progress" style="height: 8px;">
-                                        <div class="progress-bar bg-warning" style="width: 17%"></div>
+                                        <div class="progress-bar bg-warning" style="width: ${(count.stars4/count.all)*100}%"></div>
                                     </div>
                                 </div>
                             </div>
@@ -160,19 +166,19 @@
                                 <div class="card p-3 mb-3">
                                     <div class="d-flex justify-content-between">
                                         <span>3 stars</span>
-                                        <span>1</span>
+                                        <span>${count.stars3}</span>
                                     </div>
                                     <div class="progress" style="height: 8px;">
-                                        <div class="progress-bar bg-warning" style="width: 4%"></div>
+                                        <div class="progress-bar bg-warning" style="width: ${(count.stars3/count.all)*100}%"></div>
                                     </div>
                                 </div>
                                 <div class="card p-3">
                                     <div class="d-flex justify-content-between">
                                         <span>1-2 stars</span>
-                                        <span>1</span>
+                                        <span>${count.stars1_2}</span>
                                     </div>
                                     <div class="progress" style="height: 8px;">
-                                        <div class="progress-bar bg-warning" style="width: 4%"></div>
+                                        <div class="progress-bar bg-warning" style="width: ${(count.stars1_2/count.all)*100}%"></div>
                                     </div>
                                 </div>
                             </div>
@@ -180,50 +186,33 @@
 
                         <!-- Reviews List -->
                         <div id="reviewsContainer">
-                            <!-- Example Review 1 -->
-                            <div class="card review-card mb-3">
-                                <div class="card-body">
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <div>
-                                            <h5 class="card-title mb-0">Michael Thompson</h5>
-                                            <p class="text-muted small mb-0">Purchased a home in Brooklyn</p>
+                            <c:forEach items="${reviews}" var="review">
+                                <div class="card review-card mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <div>
+                                                <h5 class="card-title mb-0">${review.title}</h5>
+                                                <p class="text-muted small mb-0">Transaction Type : ${review.transactionType}</p>
+                                            </div>
+                                            <div class="rating">
+                                                <c:forEach begin="1" end="${review.starsCount}">
+                                                    <i class="bi bi-star-fill"></i>
+                                                </c:forEach>
+                                                <c:forEach begin="${review.starsCount + 1}" end="5">
+                                                    <i class="bi bi-star"></i>
+                                                </c:forEach>
+                                            </div>
                                         </div>
-                                        <div class="rating">
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                        </div>
+                                        <p class="card-text">${review.content}</p>
+                                        <p class="text-muted small">
+                                            <i class="bi bi-person-fill-check"></i> Reviewed by ${review.createdUser}
+                                        </p>
+                                        <p class="text-muted small">
+                                            <i class="bi bi-calendar me-1"></i> Reviewed on ${review.date}
+                                        </p>
                                     </div>
-                                    <p class="card-text">Sarah was absolutely phenomenal throughout our home buying process. Her knowledge of the Brooklyn market is unparalleled, and she negotiated a price that was $25k below asking!</p>
-                                    <p class="text-muted small">
-                                        <i class="bi bi-calendar me-1"></i> Reviewed on March 15, 2023
-                                    </p>
                                 </div>
-                            </div>
-
-                            <div class="card review-card mb-3">
-                                <div class="card-body">
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <div>
-                                            <h5 class="card-title mb-0">Robert Garcia</h5>
-                                            <p class="text-muted small mb-0">Purchased an investment property</p>
-                                        </div>
-                                        <div class="rating">
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star"></i>
-                                        </div>
-                                    </div>
-                                    <p class="card-text">Great experience overall. Sarah identified properties that matched my investment criteria perfectly. The only reason I'm not giving 5 stars is because one property fell through due to inspection issues.</p>
-                                    <p class="text-muted small">
-                                        <i class="bi bi-calendar me-1"></i> Reviewed on November 5, 2022
-                                    </p>
-                                </div>
-                            </div>
+                            </c:forEach>
                         </div>
                     </div>
                 </div>
@@ -231,7 +220,6 @@
         </div>
     </div>
 </div>
-
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
