@@ -232,9 +232,16 @@
     <img src="${pageContext.request.contextPath}/images/agents/${agent.image}" class="profile-img rounded-circle" alt="Profile">
     <h5 class="text-white mb-1">${agent.name}</h5>
     <p class="text-white small mb-2">Agent ID: ${agent.id}</p>
-    <span class="rating-badge">
-        <i class="bi bi-star-fill"></i> ${agent.rating}
+    <div class="rating mb-2">
+      <span class="rating-badge">
+         <c:forEach begin="1" end="${Math.round(Double.parseDouble(agent.rating))}">
+           <i class="bi bi-star-fill"></i>
+         </c:forEach>
+         <c:forEach begin="${Math.round(Double.parseDouble(agent.rating)) + 1}" end="5">
+          <i class="bi bi-star"></i>
+         </c:forEach>
       </span>
+    </div>
   </div>
 
   <div class="sidebar-menu">

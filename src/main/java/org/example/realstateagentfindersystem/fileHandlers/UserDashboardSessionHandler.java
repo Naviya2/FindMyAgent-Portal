@@ -33,6 +33,7 @@ public class UserDashboardSessionHandler {
         return userDetails;
     }
 
+    //me
     public static ArrayList<HashMap<String, String>> agentsList() {
         ArrayList<HashMap<String, String>> agentsList = new ArrayList<>();
 
@@ -54,7 +55,7 @@ public class UserDashboardSessionHandler {
                 agentsDetails.put("propertiesSold", parts[7]);
                 agentsDetails.put("experience", parts[8]);
                 agentsDetails.put("bio", parts[9]);
-                agentsDetails.put("reviewsCount", parts[10]);
+                agentsDetails.put("rating", parts[10]);
                 agentsDetails.put("contact", parts[11]);
                 agentsDetails.put("languages", parts[12]);
                 agentsDetails.put("specialties", parts[13]);

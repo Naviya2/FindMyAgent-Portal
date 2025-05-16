@@ -359,66 +359,31 @@
       <p class="lead">Highly recommended by home buyers and sellers</p>
     </div>
     <div class="row g-4">
-      <div class="col-md-4">
-        <div class="agent-card">
-          <img src="https://randomuser.me/api/portraits/women/44.jpg" class="agent-img w-100">
-          <div class="p-3">
-            <h4>Sarah Johnson</h4>
-            <p class="text-muted">Luxury Homes Specialist</p>
-            <div class="rating mb-2">
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <span class="ms-1">(128)</span>
+      <c:forEach var="agent" items="${agents}" varStatus="loop" begin="0" end="2">
+        <div class="col-md-4">
+          <div class="agent-card">
+            <img src="${pageContext.request.contextPath}/images/agents/${agent.image}" class="agent-img w-100" alt="${agent.name}">
+            <div class="p-3">
+              <h4>${agent.name}</h4>
+              <p class="text-muted">${agent.specialties}</p>
+              <div class="rating mb-2">
+                <span class="rating-badge">
+                   <c:forEach begin="1" end="${Math.round(Double.parseDouble(agent.rating))}">
+                     <i class="bi bi-star-fill"></i>
+                   </c:forEach>
+                   <c:forEach begin="${Math.round(Double.parseDouble(agent.rating)) + 1}" end="5">
+                     <i class="bi bi-star"></i>
+                   </c:forEach>
+                </span>
+              </div>
+              <p><i class="bi bi-geo-alt"></i> ${agent.location}</p>
+              <a href="${pageContext.request.contextPath}/user-signup" class="btn btn-outline-primary w-100">View Profile</a>
             </div>
-            <p><i class="bi bi-geo-alt"></i> Los Angeles, CA</p>
-            <a href="#" class="btn btn-outline-primary w-100">View Profile</a>
           </div>
         </div>
-      </div>
-      <div class="col-md-4">
-        <div class="agent-card">
-          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="agent-img w-100">
-          <div class="p-3">
-            <h4>Michael Chen</h4>
-            <p class="text-muted">First-Time Home Buyer Expert</p>
-            <div class="rating mb-2">
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-half"></i>
-              <span class="ms-1">(97)</span>
-            </div>
-            <p><i class="bi bi-geo-alt"></i> New York, NY</p>
-            <a href="#" class="btn btn-outline-primary w-100">View Profile</a>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="agent-card">
-          <img src="https://randomuser.me/api/portraits/women/68.jpg" class="agent-img w-100">
-          <div class="p-3">
-            <h4>Emily Rodriguez</h4>
-            <p class="text-muted">Commercial Real Estate</p>
-            <div class="rating mb-2">
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <span class="ms-1">(215)</span>
-            </div>
-            <p><i class="bi bi-geo-alt"></i> Miami, FL</p>
-            <a href="#" class="btn btn-outline-primary w-100">View Profile</a>
-          </div>
-        </div>
-      </div>
-    </div>
+      </c:forEach>
     <div class="text-center mt-4">
-      <a href="#" class="btn btn-primary">View All Agents</a>
+      <a href="${pageContext.request.contextPath}/user-signup" class="btn btn-primary">View All Agents</a>
     </div>
   </div>
 </section>

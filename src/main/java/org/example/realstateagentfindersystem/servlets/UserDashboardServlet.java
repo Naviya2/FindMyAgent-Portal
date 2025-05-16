@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import org.example.realstateagentfindersystem.fileHandlers.AgentDashboardFileHandler;
 import org.example.realstateagentfindersystem.fileHandlers.AppointmentsFileHandler;
 import org.example.realstateagentfindersystem.fileHandlers.ReviewsFileHandler;
 import org.example.realstateagentfindersystem.fileHandlers.UserDashboardSessionHandler;
@@ -76,6 +77,7 @@ public class UserDashboardServlet extends HttpServlet {
             boolean isReviewCreated = ReviewsFileHandler.addReview(review);
 
             if (isReviewCreated) {
+                AgentDashboardFileHandler.agentRatingUpdater(reviewForAgent);
                 modalMessage = "Review Added to " +reviewForAgent+" Successfully ✅";
             } else {
                 modalMessage = "Failed to add Review ❌";

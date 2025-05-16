@@ -1,9 +1,7 @@
 package org.example.realstateagentfindersystem.fileHandlers;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class AgentDashboardFileHandler {
@@ -108,5 +106,53 @@ public class AgentDashboardFileHandler {
         stats.put("propertiesCount", propertiesCount);
 
         return stats;
+    }
+
+    //me
+    public static void agentRatingUpdater(String agentName) {
+        File reviewsFile = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\reviews.txt");
+        File agentsFile = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt");
+
+        int allStarsCount = 0;
+        int allReviewsCount = 0;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(reviewsFile))) {
+            String line;
+            while((line = reader.readLine()) != null) {
+                String[] details = line.split("\\|");
+                if (details[3].equals(agentName)) {
+                    allReviewsCount++;
+                    allStarsCount += Integer.parseInt(details[6]);
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error : "+e.getMessage());
+        }
+
+        ArrayList<String> updatedLines = new ArrayList<>();
+        float ratingValue = (float) allStarsCount / allReviewsCount;
+        String rating = String.format("%.2f", ratingValue);
+        try (BufferedReader reader = new BufferedReader(new FileReader(agentsFile))) {
+            String line;
+            while((line = reader.readLine()) != null) {
+                String[] details = line.split("\\|");
+                if (details[1].equals(agentName)) {
+                    details[10] = rating;
+                }
+                String updatedLine = String.join("|", details);
+                updatedLines.add(updatedLine);
+            }
+        } catch (IOException e) {
+            System.out.println("Error : "+e.getMessage());
+        }
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(agentsFile, false))) {
+            for (String line : updatedLines) {
+                writer.write(line);
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            System.out.println("Error : "+e.getMessage());
+        }
     }
 }

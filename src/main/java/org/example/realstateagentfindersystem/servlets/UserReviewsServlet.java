@@ -17,6 +17,7 @@ public class UserReviewsServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String agentEmail = request.getParameter("agentEmail");
         String agentPassword = request.getParameter("agentPassword");
+
         HashMap<String, String> agentDetails = AgentDashboardFileHandler.agentSession(agentEmail, agentPassword);
         HashMap<String, Integer> stats = ReviewsFileHandler.reviewsStats(agentDetails.get("name"));
         ArrayList<HashMap<String, String>> reviewsList = ReviewsFileHandler.getAgentReviewsList(agentDetails.get("name"));

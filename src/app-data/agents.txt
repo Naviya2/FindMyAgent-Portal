@@ -1,2 +1,2 @@
-AG-79079633|Kavindu Dilshan|kavindudilshan@gmail.com|12345678|AG112WEDD|Leo|Matara|5+|10+|Hello I'm Kavindu.|0|0745568892|Sinhala,English|residential,commercial|AG-79079633.png|2025-05-07|Online
+AG-79079633|Kavindu Dilshan|kavindudilshan@gmail.com|12345678|AG112WEDD|Leo|Matara|5+|10+|Hello I'm Kavindu.|3.62|0745568892|Sinhala,English|residential,commercial|AG-79079633.png|2025-05-07|Offline
 AG-D7C53BC6|sssss|navindudilmin@gmail.com|123456789|Agent0001|dsasdad|Kalutara|2|4|ssssss|0|0745568892|English|residential,luxury|AG-D7C53BC6.png|2025-05-13|Offline

@@ -113,12 +113,6 @@
                             <div class="mb-3">
                                 <span class="average-rating">${agent.rating}</span>
                                 <div class="rating mb-2">
-                                    <c:forEach begin="1" end="${agent.rating}">
-                                        <i class="bi bi-star-fill"></i>
-                                    </c:forEach>
-                                    <c:forEach begin="${agent.rating + 1}" end="5">
-                                        <i class="bi bi-star"></i>
-                                    </c:forEach>
                                 </div>
                                 <p class="text-muted small">Based on ${count.all} reviews</p>
                             </div>

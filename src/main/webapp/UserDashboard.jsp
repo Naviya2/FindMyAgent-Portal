@@ -278,17 +278,8 @@
               <div class="card agent-card h-100" data-bs-toggle="modal" data-bs-target="#agentModal${loop.index}">
                 <div class="card-body text-center">
                   <img src="${pageContext.request.contextPath}/images/agents/${agent.image}" class="rounded-circle mb-3" width="80" alt="Agent">
-                  <h5 class="card-title mb-1">${agent.name}</h5>
-                  <div class="star-rating mb-2">
-                    <c:forEach begin="1" end="${agent.rating}">
-                      <i class="bi bi-star-fill"></i>
-                    </c:forEach>
-                    <c:forEach begin="${agent.rating + 1}" end="5">
-                      <i class="bi bi-star"></i>
-                    </c:forEach>
-                    <span class="text-muted small ms-1">(${agent.reviews})</span>
-                  </div>
-                  <p class="card-text small text-muted">
+                  <h5 class="card-title mb-3">${agent.name}</h5>
+                  <p class="card-text small text-muted mb-1">
                     <i class="bi bi-briefcase me-1"></i> ${agent.experience} years experience
                   </p>
                   <p class="card-text small text-muted">
@@ -312,10 +303,10 @@
                         <img src="${pageContext.request.contextPath}/images/agents/${agent.image}" class="modal-agent-img rounded-circle mb-3" alt="Agent">
                         <h4>${agent.name}</h4>
                         <div class="star-rating mb-2">
-                          <c:forEach begin="1" end="${agent.reviewsCount}">
+                          <c:forEach begin="1" end="${Math.round(Double.parseDouble(agent.rating))}">
                             <i class="bi bi-star-fill"></i>
                           </c:forEach>
-                          <c:forEach begin="${agent.reviewsCount + 1}" end="5">
+                          <c:forEach begin="${Math.round(Double.parseDouble(agent.rating)) + 1}" end="5">
                             <i class="bi bi-star"></i>
                           </c:forEach>
                           <span class="text-muted small ms-1">${agent.reviewsCount} (reviews)</span>
@@ -326,11 +317,13 @@
                         <button class="btn btn-outline-secondary w-100 mb-3" data-bs-toggle="modal" data-bs-target="#reviewModal${loop.index}">
                           <i class="bi bi-pencil-square me-1"></i> Add Review
                         </button>
-                        <a class="btn btn-primary" href="${pageContext.request.contextPath}/user-reviews">
-                          <i class="bi bi-list-ul me-1"></i> View All Reviews
+                        <form action="${pageContext.request.contextPath}/user-reviews" style="display: inline;">
                           <input type="hidden" name="agentEmail" value="${agent.email}">
                           <input type="hidden" name="agentPassword" value="${agent.password}">
-                        </a>
+                          <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-list-ul me-1"></i> View All Reviews
+                          </button>
+                        </form>
                       </div>
                       <div class="col-md-8">
                         <div class="mb-4">
