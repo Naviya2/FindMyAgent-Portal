@@ -6,10 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import org.example.realstateagentfindersystem.fileHandlers.AgentDashboardFileHandler;
-import org.example.realstateagentfindersystem.fileHandlers.AppointmentsFileHandler;
-import org.example.realstateagentfindersystem.fileHandlers.ReviewsFileHandler;
-import org.example.realstateagentfindersystem.fileHandlers.UserDashboardSessionHandler;
+import org.example.realstateagentfindersystem.fileHandlers.*;
 import org.example.realstateagentfindersystem.models.Appointment;
 import org.example.realstateagentfindersystem.models.Review;
 
@@ -94,8 +91,25 @@ public class UserDashboardServlet extends HttpServlet {
         String password = (String) session.getAttribute("password");
 
         HashMap<String, String> user = UserDashboardSessionHandler.userSession(email, password);
-        ArrayList<HashMap<String, String>> agentsList = UserDashboardSessionHandler.agentsList();
+        ArrayList<HashMap<String, String>> agentsList = UserDashboardSessionHandler.agentsList();;
+        
+        String searchAgent = request.getParameter("agentSearch");
+        String sortOption = request.getParameter("agentSort");
 
+        if (sortOption == null) {
+            sortOption = "default";
+        }
+
+        if (!sortOption.equals("default")) {
+            switch (sortOption) {
+                case "highest":
+                    agentsList = UserDashboardSessionHandler.agentsListInHighestRatingOrder();
+                    break;
+                case "lowest":
+                    agentsList = UserDashboardSessionHandler.agentsListInLowestRatingOrder();
+                    break;
+            }
+        }
         request.setAttribute("user", user);
         request.setAttribute("agents", agentsList);
     }

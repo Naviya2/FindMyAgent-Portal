@@ -9,11 +9,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 import org.example.realstateagentfindersystem.fileHandlers.RegistrationHandler;
 import org.example.realstateagentfindersystem.models.Agent;
-import org.example.realstateagentfindersystem.models.User;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Paths;
 import java.time.LocalDate;
 
 @WebServlet(name = "AgentSignup", urlPatterns = "/agent-signup")

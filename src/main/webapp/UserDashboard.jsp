@@ -208,8 +208,8 @@
 
           <ul class="nav flex-column mb-4">
             <li class="nav-item">
-              <a class="nav-link ${pageContext.request.requestURI.endsWith('/Dashboard.jsp') ? 'active' : ''}"
-                 href="${pageContext.request.contextPath}/UserDashboard.jsp">
+              <a class="nav-link ${pageContext.request.requestURI.endsWith('user-dashboard') ? 'active' : ''}"
+                 href="${pageContext.request.contextPath}/user-dashboard">
                 <i class="bi bi-speedometer2 me-2"></i>Dashboard
               </a>
             </li>
@@ -227,7 +227,7 @@
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link ${pageContext.request.requestURI.endsWith('/UserSettings.jsp') ? 'active' : ''}"
+              <a class="nav-link ${pageContext.request.requestURI.endsWith('/user-settings') ? 'active' : ''}"
                  href="${pageContext.request.contextPath}/user-settings">
                 <i class="bi bi-gear me-2"></i>Settings
               </a>
@@ -245,22 +245,25 @@
 
     <div class="col-md-9">
       <div class="dashboard-card p-4 mb-4">
-        <div class="row">
-          <div class="col-md-8">
-            <div class="search-container">
-              <i class="bi bi-search"></i>
-              <input type="text" class="form-control" placeholder="Search Agents..." id="agentSearch" name="agentSearch">
+        <form action="${pageContext.request.contextPath}/user-dashboard" method="get" id="agentFilterForm">
+          <div class="row">
+            <div class="col-md-8">
+              <div class="search-container">
+                <i class="bi bi-search"></i>
+                <input type="text" class="form-control" placeholder="Search Agents..."
+                       id="agentSearch" name="agentSearch" value="${param.agentSearch}">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <select class="form-select" id="agentSort" name="agentSort" onchange="this.form.submit()">
+                <option value="default" ${param.agentSort == 'default' ? 'selected' : ''}>Sort by: Default</option>
+                <option value="highest" ${param.agentSort == 'highest' ? 'selected' : ''}>Highest Rating</option>
+                <option value="lowest" ${param.agentSort == 'lowest' ? 'selected' : ''}>Lowest Rating</option>
+                <option value="mostExp" ${param.agentSort == 'mostExp' ? 'selected' : ''}>Most Experience</option>
+              </select>
             </div>
           </div>
-          <div class="col-md-4">
-            <select class="form-select" id="agentSort" name="agentSort">
-              <option selected>Sort by: Default</option>
-              <option>Highest Rating</option>
-              <option>Lowest Rating</option>
-              <option>Most Experience</option>
-            </select>
-          </div>
-        </div>
+        </form>
       </div>
 
 

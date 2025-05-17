@@ -26,7 +26,7 @@ public class LoginHandler {
                 }
             }
         } catch (IOException e) {
-            System.out.println("Error : "+e);
+            System.out.println("Error : "+e.getMessage());
         }
         return loginSuccessfull;
     }

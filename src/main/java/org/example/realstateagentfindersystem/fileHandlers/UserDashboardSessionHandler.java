@@ -68,4 +68,59 @@ public class UserDashboardSessionHandler {
         }
         return agentsList;
     }
+
+    public static ArrayList<HashMap<String, String>> agentsListInLowestRatingOrder() {
+        ArrayList<HashMap<String, String>> agentsList = new ArrayList<>();
+        String[] agents = FileHandlerForSorting.getLowestOrder();
+        for (String agent: agents) {
+            HashMap<String, String> agentDetails = new HashMap<>();
+            String[] parts = agent.split("\\|");
+            agentDetails.put("id", parts[0]);
+            agentDetails.put("name", parts[1]);
+            agentDetails.put("email", parts[2]);
+            agentDetails.put("password", parts[3]);
+            agentDetails.put("licenseNumber", parts[4]);
+            agentDetails.put("agency", parts[5]);
+            agentDetails.put("location", parts[6]);
+            agentDetails.put("propertiesSold", parts[7]);
+            agentDetails.put("experience", parts[8]);
+            agentDetails.put("bio", parts[9]);
+            agentDetails.put("rating", parts[10]);
+            agentDetails.put("contact", parts[11]);
+            agentDetails.put("languages", parts[12]);
+            agentDetails.put("specialties", parts[13]);
+            agentDetails.put("image", parts[14]);
+
+            agentsList.add(agentDetails);
+        }
+        return agentsList;
+    }
+
+    public static ArrayList<HashMap<String, String>> agentsListInHighestRatingOrder() {
+        ArrayList<HashMap<String, String>> agentsList = new ArrayList<>();
+        String[] agents = FileHandlerForSorting.getHighestOrder();
+        for (String agent: agents) {
+            HashMap<String, String> agentDetails = new HashMap<>();
+            String[] parts = agent.split("\\|");
+            agentDetails.put("id", parts[0]);
+            agentDetails.put("name", parts[1]);
+            agentDetails.put("email", parts[2]);
+            agentDetails.put("password", parts[3]);
+            agentDetails.put("licenseNumber", parts[4]);
+            agentDetails.put("agency", parts[5]);
+            agentDetails.put("location", parts[6]);
+            agentDetails.put("propertiesSold", parts[7]);
+            agentDetails.put("experience", parts[8]);
+            agentDetails.put("bio", parts[9]);
+            agentDetails.put("rating", parts[10]);
+            agentDetails.put("contact", parts[11]);
+            agentDetails.put("languages", parts[12]);
+            agentDetails.put("specialties", parts[13]);
+            agentDetails.put("image", parts[14]);
+
+            agentsList.add(agentDetails);
+
+        }
+        return agentsList;
+    }
 }
