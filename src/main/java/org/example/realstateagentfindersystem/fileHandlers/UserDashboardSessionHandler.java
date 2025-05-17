@@ -94,6 +94,7 @@ public class UserDashboardSessionHandler {
             agentsList.add(agentDetails);
         }
         return agentsList;
+
     }
 
     public static ArrayList<HashMap<String, String>> agentsListInHighestRatingOrder() {
