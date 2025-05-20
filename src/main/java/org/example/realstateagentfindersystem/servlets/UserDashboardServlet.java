@@ -91,7 +91,7 @@ public class UserDashboardServlet extends HttpServlet {
         String password = (String) session.getAttribute("password");
 
         HashMap<String, String> user = UserDashboardSessionHandler.userSession(email, password);
-        ArrayList<HashMap<String, String>> agentsList = UserDashboardSessionHandler.agentsList();;
+        ArrayList<HashMap<String, String>> agentsList = UserDashboardSessionHandler.agentsList();
         
         String searchAgent = request.getParameter("agentSearch");
         String sortOption = request.getParameter("agentSort");
