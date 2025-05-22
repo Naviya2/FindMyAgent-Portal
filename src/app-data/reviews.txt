@@ -12,3 +12,5 @@ qqqqqqq|qqqqqqqqqqqqq|null|Kavindu Dilshan|Sale|2025-05-17|4
 qqqqqqq|qqqqqqqqqqqqq|null|Kavindu Dilshan|Sale|2025-05-17|4
 qqqqqqq|qqqqqqqqqqqqq|null|Kavindu Dilshan|Sale|2025-05-17|4
 khbjh|uhjughbhg|ddddddddd|Kavindu Dilshan|Rental|2025-05-17|5
+bgfb|hfnh|ddddddddd|Kavindu Dilshan|Purchase|2025-05-20|3
+ghjhkj|fhjfj|ddddddddd|Kavindu Dilshan|Purchase|2025-05-20|2

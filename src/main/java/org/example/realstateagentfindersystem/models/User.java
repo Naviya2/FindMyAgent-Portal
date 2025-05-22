@@ -14,6 +14,7 @@ public class User {
     public User() {}
 
     public User(String name, String contactNumber, String email, String password, LocalDate date) {
+        this.userId = generateUserId();
         this.name = name;
         this.contactNumber = contactNumber;
         this.email = email;
@@ -25,8 +26,8 @@ public class User {
         return userId;
     }
 
-    public void setUserId() {
-        this.userId = generateUserId();
+    public void setUserId(String userId) {
+        this.userId = userId;
     }
 
     public String getName() {

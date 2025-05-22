@@ -269,11 +269,6 @@
           <span class="badge bg-success ms-auto">${count.propertiesCount}</span>
         </a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="${pageContext.request.contextPath}/agent-settings">
-          <i class="bi bi-gear"></i>Settings
-        </a>
-      </li>
     </ul>
   </div>
 
@@ -332,96 +327,6 @@
       </div>
     </div>
   </div>
-
-  <div class="dashboard-card p-4 mb-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h4 class="mb-0">
-        <i class="bi bi-calendar-check text-primary me-2"></i>Upcoming Appointments
-      </h4>
-      <a href="${pageContext.request.contextPath}/agent-appointments" class="btn btn-sm btn-outline-primary">View All</a>
-    </div>
-
-    <div class="table-responsive">
-      <table class="table table-hover align-middle">
-        <thead>
-        <tr>
-          <th>Date & Time</th>
-          <th>Client</th>
-          <th>Property</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <c:forEach items="${upcomingAppointments}" var="appointment" end="4">
-          <tr class="upcoming-appointment">
-            <td>${appointment.dateTime}</td>
-            <td>
-              <div class="d-flex align-items-center">
-                <img src="${pageContext.request.contextPath}/images/user.png" class="rounded-circle me-2" width="30" alt="Client">
-                  ${appointment.clientName}
-              </div>
-            </td>
-            <td>${appointment.propertyAddress}</td>
-            <td>${appointment.type}</td>
-            <td>
-                  <span class="badge rounded-pill ${appointment.status == 'Confirmed' ? 'badge-confirmed' : appointment.status == 'Pending' ? 'badge-pending' : 'badge-cancelled'}">
-                      ${appointment.status}
-                  </span>
-            </td>
-            <td>
-              <div class="btn-group btn-group-sm">
-                <button class="btn btn-outline-primary" onclick="viewAppointment('${appointment.id}')">
-                  <i class="bi bi-eye"></i>
-                </button>
-                <button class="btn btn-outline-secondary" onclick="editAppointment('${appointment.id}')">
-                  <i class="bi bi-pencil"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-        </c:forEach>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="dashboard-card p-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h4 class="mb-0">
-        <i class="bi bi-chat-square-text text-primary me-2"></i>Recent Reviews
-      </h4>
-      <a href="${pageContext.request.contextPath}/agent-reviews" class="btn btn-sm btn-outline-primary">View All</a>
-    </div>
-
-    <div class="row">
-      <c:forEach items="${recentReviews}" var="review" end="3">
-        <div class="col-md-6 mb-4">
-          <div class="card h-100">
-            <div class="card-body">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <div>
-                  <h6 class="card-title mb-0">${review.clientName}</h6>
-                  <div class="star-rating small text-warning">
-                    <c:forEach begin="1" end="${review.rating}">
-                      <i class="bi bi-star-fill"></i>
-                    </c:forEach>
-                    <c:forEach begin="${review.rating + 1}" end="5">
-                      <i class="bi bi-star"></i>
-                    </c:forEach>
-                  </div>
-                </div>
-                <small class="text-muted">${review.date}</small>
-              </div>
-              <p class="card-text mt-2">${review.comment}</p>
-            </div>
-          </div>
-        </div>
-      </c:forEach>
-    </div>
-  </div>
-</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>

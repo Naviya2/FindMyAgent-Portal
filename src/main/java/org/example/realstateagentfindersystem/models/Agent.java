@@ -1,6 +1,7 @@
 package org.example.realstateagentfindersystem.models;
 
 import java.time.LocalDate;
+import java.util.Random;
 import java.util.UUID;
 
 public class Agent extends User {
@@ -14,10 +15,11 @@ public class Agent extends User {
     private String[] languages;
     private String[] specialization;
     private String agentImage;
+    private String status;
 
     public Agent() {}
 
-    public Agent(String name, String contactNumber, String email, String password, LocalDate date, String licenseNumber, String agency, String location, String propertiesSold, String experience,String bio, double rating, String[] languages, String[] specialization) {
+    public Agent(String name, String contactNumber, String email, String password, LocalDate date, String licenseNumber, String agency, String location, String propertiesSold, String experience,String bio, double rating, String[] languages, String[] specialization, String status) {
         super(name, contactNumber, email, password, date);
         super.userId = generateUserId();
         this.licenseNumber = licenseNumber;
@@ -29,6 +31,7 @@ public class Agent extends User {
         this.rating = rating;
         this.languages = languages;
         this.specialization = specialization;
+        this.status = status;
     }
 
     public String getLicenseNumber() {
@@ -111,8 +114,17 @@ public class Agent extends User {
         this.agentImage = agentImage;
     }
 
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
     @Override
     public String generateUserId() {
-        return "AG-"+ UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        Random random = new Random();
+        return "AG-"+ (1000 + random.nextInt(9000));
     }
 }

@@ -1,2 +1,8 @@
-AG-79079633|Kavindu Dilshan|kavindudilshan@gmail.com|12345678|AG112WEDD|Leo|Matara|5+|10+|Hello I'm Kavindu.|3.71|0745568892|Sinhala,English|residential,commercial|AG-79079633.png|2025-05-07|Offline
-AG-D7C53BC6|sssss|navindudilmin@gmail.com|123456789|Agent0001|dsasdad|Kalutara|2|4|ssssss|0|0745568892|English|residential,luxury|AG-D7C53BC6.png|2025-05-13|Offline
+AG-1160|ddddddddd|navindudilmin@gmail.com|45645645|AG112WEDD|Leo|Matara|10+|4|jnjuj|0.0|0745568892|Sinhala|commercial|AG-1160.jpg|2025-05-22|Offline
+AG-1245|ddddddddd|email@gmail.com|456456456|Agent0001|Leo|Anuradhapura|20+|10+|hhjkuhk|0.0|0745568892|English|residential|AG-1245.jpg|2025-05-22|Offline
+AG-2228|ddddddddd|navindudilmin@gmail.com|44444444|AG112WEDD|Leo|Matara|10+|4|jnjuj|0.0|0745568892|Sinhala|commercial|AG-2228.jpg|2025-05-22|Offline
+AG-5112|ddddddddd|navindudilmin@gmail.com|11111111|AG112WEDD|Leo|Matara|10+|4|jnjuj|0.0|0745568892|Sinhala|commercial|AG-5112.jpg|2025-05-22|Offline
+AG-6439|ddddddddd|navindudilmin@gmail.com|77777777|AG112WEDD|Leo|Matara|10+|4|jnjuj|0.0|0745568892|Sinhala|commercial|AG-6439.jpg|2025-05-22|Offline
+AG-7485|ddddddddd|navindudilmin@gmail.com|12345678|AG112WEDD|Leo|Matara|10+|4|jnjuj|0.0|0745568892|Sinhala|commercial|AG-7485.jpg|2025-05-22|Offline
+AG-8948|ddddddddd|email@gmail.com|1234567890|Agent0001|Leo|Anuradhapura|20+|10+|hhjkuhk|0.0|0745568892|English|residential|AG-8948.jpg|2025-05-22|Offline
+AG-9482|abcd|abcd@gmail.com|1223456789|AG112WEDD|leo|Matara|5+|20+|abcd|0.0|0321635416352|English|commercial|AG-9482.jpg|2025-05-22|Offline

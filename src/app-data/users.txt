@@ -4,3 +4,6 @@ USR-0CA7DDF6|ddddddddd|navindudilmin@gmail.com|123456789|0321635416352|2025-05-1
 USR-11B1AB76|ddddddddd|sdsd@gmail.com|12345678|0745568892|2025-05-13
 USR-D1D561DA|ddddddddd|sdsd@gmail.com|12345678|0745568892|2025-05-13
 USR-287FD64F|ddddddddd|navindudilmin@gmail.com|1234567890|12345678|2025-05-13
+USR-D0FE98AF|Sasindu Senaweera|senaweera@gmail.com|987654321|01245332|2025-05-20
+USR-4C235744|Sachintha Fernando|Sachi@gmail.com|987654321|01124578|2025-05-20
+USR-017B30AF|Sachintha fernando|rsf06@gmailo.com|123456789|012254|2025-05-20

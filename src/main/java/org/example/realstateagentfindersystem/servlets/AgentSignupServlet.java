@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
+import org.example.realstateagentfindersystem.fileHandlers.AgentRegistrationFileHandler;
 import org.example.realstateagentfindersystem.fileHandlers.RegistrationHandler;
 import org.example.realstateagentfindersystem.models.Agent;
 
@@ -46,7 +47,7 @@ public class AgentSignupServlet extends HttpServlet {
             request.getRequestDispatcher("/AgentSignup.jsp").forward(request, response);
         }
 
-        Agent agent = new Agent(name, contact, email, password, date, licenseNumber, agency, location, propertiesSold, experience, bio, 0.0, languages, specialties);
+        Agent agent = new Agent(name, contact, email, password, date, licenseNumber, agency, location, propertiesSold, experience, bio, 0.0, languages, specialties, "Offline");
 
         //Saving the image in the src/image/agents directory
         Part file = request.getPart("profileImage");
@@ -61,8 +62,8 @@ public class AgentSignupServlet extends HttpServlet {
         file.write(uploadPath+File.separator+filename);
         agent.setAgentImage(filename);
 
-        RegistrationHandler reg = new RegistrationHandler();
-        boolean isAccCreated = reg.agentRegistrationFileHandler(agent);
+        AgentRegistrationFileHandler reg = new AgentRegistrationFileHandler();
+        boolean isAccCreated = reg.agentRegistration(agent);
 
         if (isAccCreated) {
             request.setAttribute("success", "Account Created Successfully. Please Login !!");

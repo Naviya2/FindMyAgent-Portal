@@ -215,12 +215,6 @@
                                 <i class="bi bi-house-heart me-2"></i>Properties
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link ${pageContext.request.requestURI.endsWith('/user-settings') ? 'active' : ''}"
-                               href="${pageContext.request.contextPath}/user-settings">
-                                <i class="bi bi-gear me-2"></i>Settings
-                            </a>
-                        </li>
                     </ul>
                 </div>
 

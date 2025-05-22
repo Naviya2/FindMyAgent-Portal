@@ -34,13 +34,7 @@ public class UserSignupServlet extends HttpServlet {
             request.getRequestDispatcher("/UserSignup.jsp").forward(request, response);
         }
 
-        User user = new User();
-        user.setUserId();
-        user.setName(name);
-        user.setContactNumber(cNumber);
-        user.setEmail(email);
-        user.setPassword(password);
-        user.setDate(date);
+        User user = new User(name, cNumber, email, password, date);
 
         RegistrationHandler reg = new RegistrationHandler();
         boolean isAccCreated = reg.userRegistrationFileHandler(user);

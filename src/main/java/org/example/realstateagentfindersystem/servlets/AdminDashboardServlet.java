@@ -5,6 +5,7 @@ import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import org.example.realstateagentfindersystem.fileHandlers.AdminDashboardFileHandler;
+import org.example.realstateagentfindersystem.fileHandlers.AgentRegistrationFileHandler;
 import org.example.realstateagentfindersystem.fileHandlers.RegistrationHandler;
 import org.example.realstateagentfindersystem.fileHandlers.StatsHandler;
 import org.example.realstateagentfindersystem.models.Admin;
@@ -44,7 +45,6 @@ public class AdminDashboardServlet extends HttpServlet {
             }
 
             User user = new User(name, cNumber, email, password, date);
-            user.setUserId();
 
             RegistrationHandler reg = new RegistrationHandler();
             boolean isAccCreated = reg.userRegistrationFileHandler(user);
@@ -75,7 +75,7 @@ public class AdminDashboardServlet extends HttpServlet {
                 request.getRequestDispatcher("/AdminDashboard.jsp").forward(request, response);
             }
 
-            Agent agent = new Agent(name, contact, email, password, date, licenseNumber, agency, location, propertiesSold, experience, bio, 0, languages, specialties);
+            Agent agent = new Agent(name, contact, email, password, date, licenseNumber, agency, location, propertiesSold, experience, bio, 0, languages, specialties, "Offline");
 
             //Saving the image in the src/image/agents directory
             Part file = request.getPart("profileImage");
@@ -90,8 +90,8 @@ public class AdminDashboardServlet extends HttpServlet {
             file.write(uploadPath+ File.separator+filename);
             agent.setAgentImage(filename);
 
-            RegistrationHandler reg = new RegistrationHandler();
-            boolean isAccCreated = reg.agentRegistrationFileHandler(agent);
+            AgentRegistrationFileHandler reg = new AgentRegistrationFileHandler();
+            boolean isAccCreated = reg.agentRegistration(agent);
 
             if (isAccCreated) {
                 request.setAttribute("modalMessage", "Account Created Successfully ✅");
